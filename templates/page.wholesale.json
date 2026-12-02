@@ -9,166 +9,437 @@
  */
 {
   "sections": {
-    "page_banner": {
-      "type": "page-banner",
-      "settings": {
-        "title": "Corporate Golf Gifts & Bulk Orders",
-        "background_image": "shopify://shop_images/wholesale-head-bg.webp"
-      }
-    },
-    "wholesale_inquiry": {
-      "type": "wholesale-inquiry",
+    "hero_a": {
+      "type": "hero",
       "blocks": {
-        "feature_1": {
-          "type": "feature",
+        "h": {
+          "type": "text",
           "settings": {
-            "icon": "shopify://shop_images/events.png",
-            "title": "Events & tournaments"
+            "text": "<h1>Wholesale golf gifts<br>&amp; <em>accessories.</em></h1>",
+            "type_preset": "h1",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "padding-block-end": 0
           }
         },
-        "feature_2": {
-          "type": "feature",
+        "p": {
+          "type": "text",
           "settings": {
-            "icon": "shopify://shop_images/pro-shop.png",
-            "title": "Pro-shop"
+            "text": "<p>Something <em>different</em> for your shop: golf gifts, not golf supplies. Modern design, a touch of humor and packaging ready to give.</p>",
+            "type_preset": "rte",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "padding-block-end": 0
           }
         },
-        "feature_3": {
-          "type": "feature",
+        "g": {
+          "type": "group",
           "settings": {
-            "icon": "shopify://shop_images/corporate.png",
-            "title": "Corporate & group gifting"
-          }
-        },
-        "feature_4": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "shopify://shop_images/Bespoke.png",
-            "title": "Golf clubs"
-          }
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "gap": 16,
+            "width": "fit-content",
+            "horizontal_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "flex-start"
+          },
+          "blocks": {
+            "b1": {
+              "type": "button",
+              "settings": {
+                "label": "Request a quote",
+                "link": "#quote",
+                "style_class": "button"
+              }
+            },
+            "b2": {
+              "type": "button",
+              "settings": {
+                "label": "See the sample bundles →",
+                "link": "#sample-box",
+                "style_class": "link"
+              }
+            }
+          },
+          "block_order": [
+            "b1",
+            "b2"
+          ]
         }
       },
       "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4"
+        "h",
+        "p",
+        "g"
       ],
       "settings": {
-        "title": "Ordering 10 or more?",
-        "description_top": "<p>Ordering for a tournament, a golf club or your clients? Tell us the occasion, the products, the number of pieces (from 10) and the date you need them. We reply within one business day.<br/><br/>For companies, golf clubs and event organisers · US orders ship through Amazon, EU orders ship from Tallinn · bath bombs: US only.</p>",
-        "description_bottom": "<p>If you'd like to learn more about the standards behind every Eagle & Ash product, explore <a href=\"/pages/our-story\" title=\"Our Story\"><strong>Our Story</strong></a> before getting in touch.</p>",
-        "privacy_notice": "<p>We use the details you provide only to respond to your enquiry. See our <a href=\"/policies/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a>.</p>"
-      }
-    },
-    "text": {
-      "type": "text",
-      "settings": {
-        "text": "<p>Thoughtfully crafted golf gifts for partners who value exceptional quality, meaningful design and lasting impressions. From tournaments to client and team gifts, our collection is designed to help you create moments your customers, clients and guests will remember.</p>",
-        "show_origin_badge": false
-      }
-    },
-    "collection_cards_aRbCQw": {
-      "type": "collection-cards",
-      "blocks": {
-        "card_NBjdqP": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/carousel-award.webp",
-            "title": "Awards",
-            "back_title": "Handcrafted awards that carry meaning.",
-            "back_text": "More than a trophy: a small stand that keeps the ball from a great round. Each one is handmade from solid ash wood and engineered stone in a small studio in Tartu, Estonia. Wood Top, Stone Top or a Duo Pack, each in a gift box. The underside has room for an engraving by your local engraver.",
-            "back_action_title": "Start a conversation",
-            "back_action_url": "shopify://pages/contact"
-          }
-        },
-        "card_AUzME4": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/carousel-recovery.webp",
-            "title": "Bath bombs",
-            "back_title": "A golf ball for the bath.",
-            "back_text": "Our golf ball bath bombs turn an unexpected idea into a memorable gift. Four in a gift box, in chamomile, sandalwood or mountain mint, made in Latvia. A fun prize for tournaments and client gifts in the US (bath bombs ship to US addresses only).",
-            "back_action_title": "Start a conversation",
-            "back_action_url": "shopify://pages/contact"
-          }
-        },
-        "card_PdRV6e": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/carousel-tees.webp",
-            "title": "Essentials",
-            "back_title": "Everyday essentials, thoughtfully made.",
-            "back_text": "Bamboo golf tees with printed height markers, in three lengths (3¼″, 2¾″ and 1½″), 50 per pack. Made in China. A small, useful extra for every player's gift bag.",
-            "back_action_title": "Start a conversation",
-            "back_action_url": "shopify://pages/contact"
-          }
-        },
-        "card_iNRai6": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/carousel-leather.webp",
-            "title": "Leather",
-            "back_title": "Crafted to stay with you.",
-            "back_text": "Made from premium leather and designed with everyday practicality in mind, our tee pouches combine function with timeless craftsmanship. Easy to attach during play and refined enough to be gifted, they are products golfers will use, keep and remember. A distinctive addition to any premium golf offering.",
-            "back_action_title": "Start a conversation",
-            "back_action_url": "shopify://pages/contact"
-          }
-        }
-      },
-      "block_order": [
-        "card_NBjdqP",
-        "card_AUzME4",
-        "card_PdRV6e",
-        "card_iNRai6"
-      ],
-      "name": "Collection Cards",
-      "settings": {
-        "heading": "What we offer."
-      }
-    },
-    "content_with_image": {
-      "type": "content-with-image",
-      "settings": {
-        "title": "Experience the collection first.",
-        "description": "<p>We believe exceptional craftsmanship should be experienced, not just viewed.</p><p><strong>Request a curated sample collection and discover the quality, materials, and finishing of every Eagle & Ash product before placing your wholesale order.</strong></p><p>Each sample collection includes one piece from our current range. Simply get in touch, and we'll prepare a tailored quotation based on your location and requirements.</p>",
-        "cta_label": "Request a sample collection",
-        "cta_link": "shopify://pages/contact",
-        "image": "shopify://shop_images/Collection.webp"
-      }
-    },
-    "photos_grid": {
-      "type": "photos-grid",
-      "settings": {
-        "image_1": "shopify://shop_images/photo1.webp",
-        "image_2": "shopify://shop_images/photo2.webp",
-        "image_3": "shopify://shop_images/photo3.webp",
-        "image_4": "shopify://shop_images/photo4.webp",
-        "image_5": "shopify://shop_images/photo5.webp",
-        "image_6": "shopify://shop_images/photo6.webp",
-        "image_7": "shopify://shop_images/photo7.webp"
-      }
-    },
-    "main": {
-      "type": "main-page",
-      "disabled": true,
-      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/wholesale-hero-sunlit-lounge.jpg",
+        "custom_mobile_media": false,
         "content_direction": "column",
-        "gap": 32,
-        "color_scheme": "",
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "color_scheme": "scheme-1",
+        "toggle_overlay": true,
+        "overlay_color": "#ffffffeb",
+        "overlay_style": "gradient",
+        "gradient_direction": "to right",
         "padding-block-start": 40,
-        "padding-block-end": 80
+        "padding-block-end": 40
+      }
+    },
+    "hero_phone_style": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>@media screen and (max-width: 749px) { [id$='__hero_a'] .hero, [id$='__hero_a'] .hero__container { min-height: 0; } [id$='__hero_a'] .hero__container { padding-block-start: 0 !important; } [id$='__hero_a'] .hero__media-grid { position: relative; aspect-ratio: 4 / 3; } [id$='__hero_a'] .hero__media-grid .overlay { display: none; } [id$='__hero_a'] .hero__content-wrapper { padding-block-start: 20px; } } [id$='__hero_a'] .button { font-size: 1.1875rem; font-weight: 700; } [id$='__hero_a'] h1 { translate: -0.03em 0; } [id$='__hero_a'] .group-block { margin-block-start: 20px; } @media screen and (min-width: 750px) { [id$='__hero_a'] .group-block { margin-block-start: 32px; } } @media screen and (min-width: 750px) { [id$='__hero_a'] .hero { min-height: clamp(440px, 37vw, 90vh); } [id$='__hero_a'] .hero__media-grid img { object-position: 50% 55%; } [id$='__hero_a'] .hero__content-wrapper { grid-column: 1 / -1; width: 100%; max-width: 1920px; margin-inline: auto; padding-inline: var(--page-margin); box-sizing: border-box; } } [id$='__hero_a'] h1 { color: #07272d; } /* Anu, 30 Oct 2026: 'Who are you buying for?' as the second button of the product pages (thin line, white, regular weight; blocks/amazon-button .ea-amazon__secondary), in the same letter case as the orange button next to it; Anu, 31 Oct 2026: as tall as the orange button, 58.6 px = 16 px padding above and below its 26.6 px text line */ [id$='__hero_a'] .group-block a.link { display: inline-flex; align-items: center; min-height: 58.6px; padding: 0 22px; border: 0; border-radius: 4px; box-shadow: inset 0 0 0 1px #07272d; background: #fff; color: #07272d; font-family: var(--font-body--family); font-size: 1.0625rem; font-weight: 400; text-decoration: none; } [id$='__hero_a'] .group-block a.link:hover { background: #dfe9eb; color: #b83a00; } /* Anu, 1 Dec 2026: 'different' in orange (small text = #b83a00) */ [id$='__hero_a'] p em { color: #b83a00; font-style: normal; font-weight: 500; }</style>",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "trust_ws": {
+      "type": "features-section",
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "text": "Low minimums",
+            "icon": "shopify://shop_images/icon-stacked-boxes.png"
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "text": "Ships from US stock",
+            "icon": "shopify://shop_images/icon-delivery.png"
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "text": "Small premium pieces",
+            "icon": "shopify://shop_images/icon-handmade.png"
+          }
+        },
+        "f5": {
+          "type": "feature",
+          "settings": {
+            "text": "Retail-ready packaging",
+            "icon": "shopify://shop_images/icon-parcel-delivery.png"
+          }
+        }
+      },
+      "block_order": [
+        "f3",
+        "f5",
+        "f1",
+        "f2"
+      ],
+      "settings": {
+        "heading": "Why order from Eagle & Ash",
+        "color_style": "teal"
+      }
+    },
+    "ea_wholesale_v2": {
+      "type": "ea-wholesale-v2",
+      "blocks": {
+        "p_tees": {
+          "type": "product",
+          "settings": {
+            "product": "bamboo-golf-tees",
+            "name": "Bamboo golf tees",
+            "line": "Printed height markers, 50 per pack.",
+            "details": "<ul><li>Lengths: 3¼″ (83 mm), 2¾″ (70 mm), 1½″ (38 mm).</li><li>Bamboo, with printed height markers.</li><li>50 tees per pack.</li><li>Made in China.</li></ul>",
+            "variants": "3¼″ (83 mm), 2¾″ (70 mm), 1½″ (38 mm)",
+            "pack": "50 bamboo tees with height markers",
+            "min_order": "10 pcs",
+            "why": "An everyday add-on at the till: bamboo, three lengths, with height markers."
+          }
+        },
+        "p_pouch": {
+          "type": "product",
+          "settings": {
+            "product": "leather-golf-tee-pouch-zip",
+            "name": "Leather tee pouch – Zip",
+            "line": "Full-grain leather, closes fully. 20 tees included.",
+            "details": "<ul><li>Styles: Zip (closes fully) and Flex (opens with one squeeze).</li><li>Colours: Cognac, Black, Green, Blue, Pink.</li><li>Full-grain leather, 4.5 × 2.75 in (115 × 70 mm), with a clip for the golf bag.</li><li>20 bamboo golf tees included, in a gift box.</li><li>Handmade in Turkey.</li></ul>",
+            "pack": "1 leather pouch + 20 bamboo tees, in a gift box",
+            "min_order": "10 pcs",
+            "see_also": "leather-golf-tee-pouch-flex",
+            "see_also_label": "See the Flex pouch",
+            "why": "Handmade full-grain leather in five colours, zips shut, in a gift box: ready to give."
+          }
+        },
+        "p_bath": {
+          "type": "product",
+          "settings": {
+            "product": "bath-bombs-for-women-golfers-chamomile",
+            "name": "Golf ball bath bombs",
+            "line": "Four golf-ball bath bombs in a gift box.",
+            "details": "<ul><li>Scents: Chamomile, Sandalwood, Mountain Mint.</li><li>4 bath bombs, 1.6 oz (45 g) each, 97.7% natural-origin ingredients (manufacturer's figure).</li><li>Each sealed in its own wrap, in a gift box of 4.3 × 4.3 × 2.0 in.</li><li>Made in Latvia. US addresses only.</li></ul>",
+            "variants": "Chamomile, Sandalwood, Mountain Mint",
+            "pack": "4 bath bombs, 1.6 oz (45 g) each, in a gift box",
+            "min_order": "10 pcs",
+            "why": "The golf gift for after the round, in a gift box, with a scent for him, for her and for tournaments."
+          }
+        },
+        "p_trophy": {
+          "type": "product",
+          "settings": {
+            "product": "hole-in-one-golf-ball-display",
+            "name": "Hole-in-one trophy",
+            "line": "A small trophy for one special golf ball.",
+            "details": "<ul><li>Styles: Wood Top, Stone Top, Duo Pack.</li><li>Solid ash wood and engineered stone, 2.8 × 2.4 × 0.8 in.</li><li>A blank circle underneath, for a name or a date from your own engraver.</li><li>In a gift box of 3.3 × 3.3 × 1.0 in.</li><li>Handmade in Estonia.</li></ul>",
+            "variants": "Wood Top, Stone Top, Duo Pack",
+            "pack": "1 trophy in a gift box (Duo Pack: 2)",
+            "min_order": "10 pcs",
+            "why": "The answer to \"what do I give for a hole-in-one?\": holds any special ball. Handmade from solid ash."
+          }
+        },
+        "p_mulligan": {
+          "type": "product",
+          "settings": {
+            "product": "mulligan-pills-funny-golf-tees",
+            "name": "Mulligan Pills",
+            "line": "Funny golf tees in a pill bottle.",
+            "details": "<ul><li>20 bamboo golf tees with height markers, 2¾″ (70 mm).</li><li>In a reusable amber pharmacy-style bottle.</li><li>Made in China.</li></ul>",
+            "pack": "20 bamboo tees, 2¾″ (70 mm), in a reusable bottle",
+            "min_order": "10 pcs",
+            "variants": "—",
+            "why": "An easy add-on gift at the counter: golfers laugh, then use the 20 real bamboo tees."
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Send an enquiry",
+            "text": "A few clicks: products, quantities and delivery address."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Receive a quote",
+            "text": "Prices and delivery time, within 1–2 business days."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Confirm",
+            "text": "Approve the quote, and we prepare your order."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Delivery",
+            "text": "US orders ship through Amazon."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I buy through Amazon Business?",
+            "answer": "<p>Yes, in any quantity. Use the “Buy on Amazon Business” button under “Who we work with”.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I access wholesale pricing?",
+            "answer": "<p>Send the form with the products and quantities, from 10 pieces per product. We send you a quote within 1–2 business days. Direct wholesale is for retailers with a valid resale certificate.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Is there a minimum order quantity?",
+            "answer": "<p>On Amazon Business, no. Direct wholesale from us starts from 10 pieces per product.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I order for a tournament or corporate event?",
+            "answer": "<p>Yes, through Amazon Business, in any quantity: use the “Buy on Amazon Business” button under “Who we work with”. Direct wholesale prices are for retailers with a valid resale certificate.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Where do you deliver?",
+            "answer": "<p>Within the United States. Orders ship through Amazon.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Where are the products made?",
+            "answer": "<p>Trophies in Estonia, leather pouches in Turkey, bath bombs in Latvia, tees and Mulligan Pills in China.</p>"
+          }
+        },
+        "buyer_gifts": {
+          "type": "buyer",
+          "settings": {
+            "image": "shopify://shop_images/wholesale-buyer-gifts-drawing-soft.jpg",
+            "title": "Company gifts & tournaments.",
+            "text": "Gifts for clients, teams and club members, and prizes for golf events. Order any quantity with your Amazon Business account.",
+            "tags": "",
+            "style": "amazon_white",
+            "link_label": "Buy on Amazon Business",
+            "link": "",
+            "form_choice": "",
+            "note": ""
+          }
+        },
+        "buyer_shops": {
+          "type": "buyer",
+          "settings": {
+            "image": "shopify://shop_images/wholesale-buyer-shops-drawing-soft.jpg",
+            "title": "Golf shops & pro shops.",
+            "text": "Stock our range in your shop. Order directly from us, from 10 pieces per product, with a *valid resale certificate.* We send you a quote within 1–2 business days.",
+            "tags": "",
+            "style": "orange",
+            "link_label": "Request a quote",
+            "link": "#quote",
+            "form_choice": "Golf retailer or pro shop",
+            "note": ""
+          }
+        },
+        "p_flex": {
+          "type": "product",
+          "settings": {
+            "product": "leather-golf-tee-pouch-flex",
+            "name": "Leather tee pouch – Flex",
+            "line": "Full-grain leather, opens with one squeeze. 20 tees included.",
+            "details": "<ul><li>Styles: Zip (closes fully) and Flex (opens with one squeeze).</li><li>Colours: Cognac, Black, Green, Blue, Pink.</li><li>Full-grain leather, 4.5 × 2.75 in (115 × 70 mm), with a clip for the golf bag.</li><li>20 bamboo golf tees included, in a gift box.</li><li>Handmade in Turkey.</li></ul>",
+            "pack": "1 leather pouch + 20 bamboo tees, in a gift box",
+            "min_order": "10 pcs",
+            "see_also": "leather-golf-tee-pouch-zip",
+            "see_also_label": "See the Zip pouch",
+            "why": "Handmade full-grain leather in five colours, in a gift box: ready to give."
+          }
+        }
+      },
+      "block_order": [
+        "buyer_shops",
+        "buyer_gifts",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "p_mulligan",
+        "p_flex",
+        "p_bath",
+        "p_trophy",
+        "p_pouch",
+        "p_tees"
+      ],
+      "settings": {
+        "topbar": "Sample bundles, $99: coming soon",
+        "topbar_phone": "Sample bundles, $99: coming soon",
+        "menu_range": "Product range",
+        "menu_how": "How to buy",
+        "menu_contact": "Contact",
+        "quote_label": "Request a quote",
+        "range_title": "Explore our retail-ready *range.*",
+        "amazon_label": "Buy on Amazon Business",
+        "amazon_url": "https://www.amazon.com/stores/page/54F7FEDD-529C-4894-8E55-8D4A601F3CC1",
+        "details_label": "More details",
+        "back_label": "Back",
+        "buyers_title": "*Who* we work with.",
+        "how_title": "*How* a direct order works.",
+        "route1_title": "",
+        "route1_text": "",
+        "route2_title": "",
+        "route2_text": "",
+        "steps_title": "",
+        "sample_title": "Sample bundles, *coming soon.*",
+        "sample_text": "<p>Evaluate Eagle & Ash products, materials and packaging before placing a larger order. Sent with a quotation for your location and volumes.</p>",
+        "sample_price": "Price: $99 per bundle",
+        "sample_credit": "The $99 is credited against an order of $1,000 or more.",
+        "sample_image": "shopify://shop_images/wholesale-sample-box-light.jpg",
+        "sample_button": "",
+        "sample_choice": "Sample bundles ($99 per bundle)",
+        "form_title": "*Request* a quote.",
+        "form_line": "Work directly with the people behind Eagle & Ash.",
+        "founders_image": "shopify://shop_images/wholesale-founders-at-work.jpg",
+        "founders_caption": "Anu Aun and Yvelin Karu, founders.",
+        "markets": "",
+        "roles": "Golf retailer or pro shop, Gift shop or other retailer",
+        "products_placeholder": "For example: 60 trophies, Wood Top",
+        "form_note": "Submitting an enquiry does not place an order.",
+        "privacy": "<p>We use your details only to answer your enquiry. See our <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>",
+        "success_text": "Thank you. We have your enquiry and will reply by email.",
+        "faq_eyebrow": "FAQ",
+        "faq_title": "Questions before you *order.*",
+        "route2_button": "Contact us directly",
+        "spec_variants": "Variants",
+        "spec_pack": "In the pack",
+        "spec_retail": "Retail price (US)",
+        "spec_wholesale": "Wholesale price",
+        "spec_min": "Minimum order",
+        "spec_carton": "Units per carton",
+        "spec_markets": "Ships to",
+        "spec_made": "Made in",
+        "sample_1": "<ul><li>Golf ball bath bombs, Sandalwood</li><li>Bamboo tees, 1½″ (38 mm)</li><li>Leather tee pouch, Flex</li><li>Hole-in-one trophy, Stone Top</li><li>Mulligan Pills</li><li>Golf cart phone holder, Clubs</li></ul>",
+        "sample_2": "<ul><li>Golf ball bath bombs, Chamomile</li><li>Bamboo tees, 1½″ (38 mm)</li><li>Leather tee pouch, Zip</li><li>Hole-in-one trophy, Wood Top</li><li>Mulligan Pills</li><li>Golf cart phone holder, Topo</li></ul>",
+        "sample_1_link": "Choose bundle 1",
+        "sample_1_choice": "Sample bundles ($99 per bundle)",
+        "sample_2_link": "Choose bundle 2",
+        "sample_2_choice": "Sample bundles ($99 per bundle)",
+        "want_label": "I would like",
+        "wants": "",
+        "sample_placeholder": "Optional: anything we should know",
+        "range_cta": "Request wholesale prices",
+        "range_cta_line": "Stock your shop with something different: distinctive, high-quality golf gifts for customers looking for a gift that stands out.",
+        "range_cta_choice": "A quote",
+        "sample_1_qty_label": "",
+        "sample_2_qty_label": "",
+        "sample_none_msg": "Choose at least 1 sample bundle.",
+        "range_intro": "",
+        "sample_bar": "",
+        "sample_bar_short": "",
+        "why_label": "Why it works on your shelf",
+        "sample_1_image": "shopify://shop_images/wholesale-sample-bundle-1.jpg",
+        "sample_2_image": "shopify://shop_images/wholesale-sample-bundle-2.jpg",
+        "sample_1_title": "Sample bundle 1",
+        "sample_2_title": "Sample bundle 2",
+        "sample_value_label": "retail value",
+        "sample_1_value_items": "bath-bombs-for-men-sandalwood; bamboo-golf-tees=1 1/2\" (38 mm); leather-golf-tee-pouch-flex=Cognac; hole-in-one-golf-ball-display=Stone Top; mulligan-pills-funny-golf-tees; magnetic-golf-cart-phone-holder=The Clubs",
+        "sample_2_value_items": "bath-bombs-for-women-golfers-chamomile; bamboo-golf-tees=1 1/2\" (38 mm); leather-golf-tee-pouch-zip=Pink; hole-in-one-golf-ball-display=Wood Top; mulligan-pills-funny-golf-tees; magnetic-golf-cart-phone-holder=The Topo",
+        "proof_1_icon": "shopify://shop_images/about-icon-leather-white.png",
+        "proof_1_title": "LWG Gold",
+        "proof_1_text": "certified tannery for our pouch leather",
+        "proof_2_icon": "shopify://shop_images/about-icon-handmade-white.png",
+        "proof_2_title": "Specialist makers",
+        "proof_2_text": "small workshops we work with closely",
+        "proof_3_icon": "shopify://shop_images/about-icon-small-batches-white.png",
+        "proof_3_title": "Small batches",
+        "proof_3_text": "each gift with a detail of our own",
+        "range_note": "Wholesale prices on request, with a quote. Direct wholesale is for retailers with a valid resale certificate.",
+        "notify_text": "Want one? Leave your email and we will tell you when sample bundles are available.",
+        "notify_button": "Notify me",
+        "notify_note": "We use your email only to tell you when sample bundles are available.",
+        "notify_ok": "Thank you. We will email you when sample bundles are available."
       }
     }
   },
   "order": [
-    "page_banner",
-    "wholesale_inquiry",
-    "text",
-    "collection_cards_aRbCQw",
-    "content_with_image",
-    "photos_grid",
-    "main"
+    "hero_a",
+    "hero_phone_style",
+    "trust_ws",
+    "ea_wholesale_v2"
   ]
 }

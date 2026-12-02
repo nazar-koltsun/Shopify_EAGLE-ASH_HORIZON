@@ -1,0 +1,488 @@
+{%- comment -%}
+  Eagle & Ash wholesale page (draft 26 Nov 2026, work copy only). Built from Yvelin's doc "Wholesale page – final layout
+  to build" (25 Nov 2026) and Anu's review. One section, all texts in settings and blocks:
+  top bar · page menu · hero · three buyer cards · four benefits · product range (flip cards) · how to buy ·
+  trade catalogue (off until the PDF is updated) · sample box · quote form · trade questions.
+  Design rules (07_Website/CLAUDE.md): Lora titles, Roboto text, H1 32/24, H2 30/28/24, H3 22, buttons Roboto 19 px bold caps.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign form_id = 'ea-ws-form-' | append: section.id
+-%}
+<div class="ea-ws" id="ea-ws-{{ section.id }}">
+  {%- if s.topbar != blank -%}
+    <p class="ea-ws__topbar">{{ s.topbar | escape }}</p>
+  {%- endif -%}
+
+  <nav class="ea-ws__menu" aria-label="Wholesale page">
+    <a href="#range">{{ s.menu_range | escape }}</a>
+    <a href="#how-to-buy">{{ s.menu_how | escape }}</a>
+    <a href="#quote">{{ s.menu_contact | escape }}</a>
+  </nav>
+
+  {%- comment -%} Hero {%- endcomment -%}
+  <section class="ea-ws__hero">
+    {%- if s.hero_image != blank -%}
+      {{ s.hero_image | image_url: width: 2000 | image_tag: class: 'ea-ws__hero-img', loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 2000', sizes: '100vw' }}
+    {%- endif -%}
+    <div class="ea-ws__hero-box">
+      <h1 class="ea-ws__h1">{{ s.hero_title | escape }}</h1>
+      <div class="ea-ws__buttons">
+        <a class="ea-ws__btn" href="#range">{{ s.hero_button_1 | escape }}</a>
+        <a class="ea-ws__btn ea-ws__btn--light" href="#quote" data-ea-ws-as="">{{ s.quote_label | escape }}</a>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Buyer cards {%- endcomment -%}
+  <section class="ea-ws__part ea-ws__part--tint" aria-labelledby="ea-ws-buyers">
+    <div class="ea-ws__wrap">
+      <h2 class="ea-ws__h2" id="ea-ws-buyers">{{ s.buyers_title | escape }}</h2>
+      <ul class="ea-ws__buyers" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'buyer' -%}{%- continue -%}{%- endif -%}
+          <li class="ea-ws__buyer" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: class: 'ea-ws__buyer-img', loading: 'lazy', widths: '450, 700, 900', sizes: '(min-width: 990px) 33vw, 100vw' }}
+            {%- endif -%}
+            <div class="ea-ws__buyer-text">
+              <h3 class="ea-ws__h3">{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+              {%- if block.settings.tags != blank -%}
+                <ul class="ea-ws__tags" role="list" aria-label="Gift ideas">
+                  {%- assign tags = block.settings.tags | split: ',' -%}
+                  {%- for t in tags -%}<li>{{ t | strip | escape }}</li>{%- endfor -%}
+                </ul>
+              {%- endif -%}
+              <a class="ea-ws__textlink" href="{{ block.settings.link | default: '#quote' }}"{% if block.settings.form_choice != blank %} data-ea-ws-as="{{ block.settings.form_choice | escape }}"{% endif %}>{{ block.settings.link_label | escape }} →</a>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Benefits row, no title {%- endcomment -%}
+  <section class="ea-ws__part ea-ws__part--benefits" aria-label="Why Eagle & Ash">
+    <ul class="ea-ws__wrap ea-ws__benefits" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'benefit' -%}{%- continue -%}{%- endif -%}
+        <li class="ea-ws__benefit" {{ block.shopify_attributes }}>
+          <span class="ea-ws__icon" aria-hidden="true">
+            {%- case block.settings.icon -%}
+              {%- when 'pen' -%}<svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              {%- when 'box' -%}<svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.24 6.26 3.13L12 10.5 5.74 7.37 12 4.24zM5 9.03l6 3v7.73l-6-3V9.03zm8 10.73v-7.73l6-3v7.73l-6 3z"/></svg>
+              {%- when 'gift' -%}<svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M20 7h-2.18A3 3 0 0 0 12 3.76 3 3 0 0 0 6.18 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM15 5a1 1 0 1 1 0 2h-2a2 2 0 0 1 2-2zM9 5a2 2 0 0 1 2 2H9a1 1 0 1 1 0-2zM5 9h6v1H5V9zm2 3h4v7H7v-7zm10 7h-4v-7h4v7zm2-9h-6V9h6v1z"/></svg>
+              {%- else -%}<svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M4 15h16v2H4v-2zm0 4h16v2H4v-2zm2-8h12v2H6v-2zm2-4h8v2H8V7zm2-4h4v2h-4V3z"/></svg>
+            {%- endcase -%}
+          </span>
+          <p><strong>{{ block.settings.title | escape }}</strong> {{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  {%- comment -%} Product range: flip cards (click / tap / keyboard), back text stays in the HTML {%- endcomment -%}
+  <section class="ea-ws__part" id="range" aria-labelledby="ea-ws-range">
+    <div class="ea-ws__wrap">
+      <div class="ea-ws__range-head">
+        <h2 class="ea-ws__h2" id="ea-ws-range">{{ s.range_title | escape }}</h2>
+        <div class="ea-ws__arrows">
+          <button type="button" class="ea-ws__arrow" data-ea-ws-scroll="-1" aria-label="Previous products">←</button>
+          <button type="button" class="ea-ws__arrow" data-ea-ws-scroll="1" aria-label="Next products">→</button>
+        </div>
+      </div>
+      <ul class="ea-ws__range" role="list" data-ea-ws-row>
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'product' -%}{%- continue -%}{%- endif -%}
+          {%- assign p = block.settings.product -%}
+          {%- assign amz = p.selected_or_first_available_variant.metafields.custom.amazon_url.value -%}
+          <li class="ea-ws__card" {{ block.shopify_attributes }}>
+            <div class="ea-ws__card-inner">
+              <div class="ea-ws__face ea-ws__face--front">
+                {%- assign img = block.settings.image | default: p.featured_image -%}
+                {%- if img != blank -%}
+                  {{ img | image_url: width: 700 | image_tag: class: 'ea-ws__card-img', loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 30vw, 80vw', alt: block.settings.name }}
+                {%- endif -%}
+                <h3 class="ea-ws__h3">{{ block.settings.name | escape }}</h3>
+                <p class="ea-ws__card-line">{{ block.settings.line | escape }}</p>
+                <div class="ea-ws__card-actions">
+                  {%- if amz != blank and s.amazon_label != blank -%}
+                    <a class="ea-ws__btn ea-ws__btn--card" href="{{ amz }}" target="_blank" rel="noopener">{{ s.amazon_label | escape }}<span class="visually-hidden"> (opens Amazon.com in a new tab)</span></a>
+                  {%- endif -%}
+                  <a class="ea-ws__textlink" href="#quote" data-ea-ws-as="">{{ s.quote_label | escape }} →</a>
+                  <button type="button" class="ea-ws__flip" aria-expanded="false">{{ s.details_label | escape }}</button>
+                </div>
+              </div>
+              <div class="ea-ws__face ea-ws__face--back">
+                <h3 class="ea-ws__h3 ea-ws__h3--back">{{ block.settings.name | escape }}</h3>
+                <div class="ea-ws__back-text">{{ block.settings.details }}</div>
+                <button type="button" class="ea-ws__flip ea-ws__flip--back" aria-expanded="true">{{ s.back_label | escape }}</button>
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} How to buy: two routes {%- endcomment -%}
+  <section class="ea-ws__part ea-ws__part--dark" id="how-to-buy" aria-labelledby="ea-ws-how">
+    <div class="ea-ws__wrap">
+      <h2 class="ea-ws__h2" id="ea-ws-how">{{ s.how_title | escape }}</h2>
+      <div class="ea-ws__routes">
+        <div class="ea-ws__route">
+          <h3 class="ea-ws__h3">{{ s.route1_title | escape }}</h3>
+          <p>{{ s.route1_text | escape }}</p>
+          <a class="ea-ws__btn" href="#range">{{ s.hero_button_1 | escape }}</a>
+        </div>
+        <div class="ea-ws__route">
+          <h3 class="ea-ws__h3">{{ s.route2_title | escape }}</h3>
+          <p>{{ s.route2_text | escape }}</p>
+          <ol class="ea-ws__steps" role="list">
+            {%- assign ea_step = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type != 'step' -%}{%- continue -%}{%- endif -%}
+              {%- assign ea_step = ea_step | plus: 1 -%}
+              <li {{ block.shopify_attributes }}>
+                <h4 class="ea-ws__step-title"><span class="ea-ws__num" aria-hidden="true">0{{ ea_step }}</span>{{ block.settings.title | escape }}</h4>
+                <p>{{ block.settings.text | escape }}</p>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Trade catalogue: hidden until the PDF is updated and the email tool is connected (decision 3) {%- endcomment -%}
+  {%- if s.catalogue_show -%}
+    <section class="ea-ws__part ea-ws__part--tint" aria-labelledby="ea-ws-cat">
+      <div class="ea-ws__wrap ea-ws__narrow">
+        <h2 class="ea-ws__h2" id="ea-ws-cat">{{ s.catalogue_title | escape }}</h2>
+        <p>{{ s.catalogue_text | escape }}</p>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} Sample box {%- endcomment -%}
+  <section class="ea-ws__part ea-ws__part--petrol" id="sample-box" aria-labelledby="ea-ws-sample">
+    <div class="ea-ws__wrap ea-ws__split">
+      <div>
+        <h2 class="ea-ws__h2" id="ea-ws-sample">{{ s.sample_title | escape }}</h2>
+        <div class="ea-ws__rte">{{ s.sample_text }}</div>
+        <a class="ea-ws__btn" href="#quote" data-ea-ws-as="{{ s.sample_choice | escape }}">{{ s.sample_button | escape }}</a>
+      </div>
+      {%- if s.sample_image != blank -%}
+        {{ s.sample_image | image_url: width: 1100 | image_tag: class: 'ea-ws__split-img', loading: 'lazy', widths: '550, 800, 1100', sizes: '(min-width: 990px) 50vw, 100vw' }}
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- comment -%} Quote form (Shopify contact form: every field arrives in the store's email) {%- endcomment -%}
+  <section class="ea-ws__part ea-ws__part--light" id="quote" aria-labelledby="ea-ws-form-title">
+    <div class="ea-ws__wrap ea-ws__split ea-ws__split--form">
+      <div>
+        <h2 class="ea-ws__h2" id="ea-ws-form-title">{{ s.form_title | escape }}</h2>
+        <p class="ea-ws__lead">{{ s.form_line | escape }}</p>
+        {%- if s.founders_image != blank -%}
+          <figure class="ea-ws__founders">
+            {{ s.founders_image | image_url: width: 900 | image_tag: class: 'ea-ws__founders-img', loading: 'lazy', widths: '450, 700, 900', sizes: '(min-width: 990px) 40vw, 100vw' }}
+            {%- if s.founders_caption != blank -%}<figcaption>{{ s.founders_caption | escape }}</figcaption>{%- endif -%}
+          </figure>
+        {%- endif -%}
+      </div>
+      <div class="ea-ws__form-box">
+        {%- form 'contact', id: form_id, class: 'ea-ws__form' -%}
+          <input type="hidden" name="contact[Page]" value="Wholesale">
+          {%- if form.posted_successfully? -%}
+            <p class="ea-ws__ok" role="status" tabindex="-1" autofocus>{{ s.success_text | escape }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="ea-ws__err" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="ea-ws__fields">
+            <label class="ea-ws__field">Name *<input type="text" name="contact[name]" autocomplete="name" required></label>
+            <label class="ea-ws__field">Business email *<input type="email" name="contact[email]" autocomplete="email" required></label>
+            <label class="ea-ws__field">Club / organisation *<input type="text" name="contact[Club or organisation]" autocomplete="organization" required></label>
+            <label class="ea-ws__field">Market *
+              <select name="contact[Market]" required>
+                {%- assign markets = s.markets | split: ',' -%}
+                {%- for m in markets -%}<option>{{ m | strip | escape }}</option>{%- endfor -%}
+              </select>
+            </label>
+            <label class="ea-ws__field">I'm enquiring as *
+              <select name="contact[Enquiring as]" required data-ea-ws-select>
+                {%- assign roles = s.roles | split: ',' -%}
+                {%- for r in roles -%}<option>{{ r | strip | escape }}</option>{%- endfor -%}
+              </select>
+            </label>
+            <label class="ea-ws__field">Delivery ZIP / postcode<input type="text" name="contact[Delivery ZIP or postcode]" autocomplete="postal-code"></label>
+            <label class="ea-ws__field ea-ws__field--wide">Products and approximate quantities *<textarea name="contact[body]" rows="4" required placeholder="{{ s.products_placeholder | escape }}"></textarea></label>
+            <label class="ea-ws__field">Needed by<input type="date" name="contact[Needed by]"></label>
+            <label class="ea-ws__field">Phone<input type="tel" name="contact[phone]" autocomplete="tel"></label>
+          </div>
+          <button type="submit" class="ea-ws__btn">{{ s.quote_label | escape }}</button>
+          <p class="ea-ws__small">{{ s.form_note | escape }}</p>
+          <div class="ea-ws__small ea-ws__privacy">{{ s.privacy }}</div>
+        {%- endform -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Trade questions {%- endcomment -%}
+  <section class="ea-ws__part" aria-labelledby="ea-ws-faq">
+    <div class="ea-ws__wrap ea-ws__narrow">
+      <h2 class="ea-ws__h2" id="ea-ws-faq">{{ s.faq_title | escape }}</h2>
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'faq' -%}{%- continue -%}{%- endif -%}
+        <details class="ea-ws__faq" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div class="ea-ws__rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('ea-ws-{{ section.id }}');
+    if (!root) return;
+    // flip cards: click, tap, Enter or Space (buttons); focus moves to the other side
+    root.querySelectorAll('.ea-ws__flip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.ea-ws__card');
+        const open = !card.classList.contains('is-flipped');
+        card.classList.toggle('is-flipped', open);
+        card.querySelector('.ea-ws__face--front').inert = open;
+        card.querySelector('.ea-ws__face--back').inert = !open;
+        card.querySelector(open ? '.ea-ws__flip--back' : '.ea-ws__face--front .ea-ws__flip').focus();
+      });
+    });
+    root.querySelectorAll('.ea-ws__face--back').forEach((b) => (b.inert = true));
+    // arrows of the product row
+    const row = root.querySelector('[data-ea-ws-row]');
+    root.querySelectorAll('[data-ea-ws-scroll]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const card = row.querySelector('.ea-ws__card');
+        row.scrollBy({ left: Number(a.dataset.eaWsScroll) * (card ? card.offsetWidth + 24 : 300), behavior: 'smooth' });
+      });
+    });
+    // links that open the form with an answer already chosen in "I'm enquiring as"
+    const sel = root.querySelector('[data-ea-ws-select]');
+    root.querySelectorAll('[data-ea-ws-as]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const v = a.dataset.eaWsAs;
+        if (!v || !sel) return;
+        const opt = [...sel.options].find((o) => o.text === v);
+        if (opt) sel.value = opt.value;
+      });
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .ea-ws { --ea-ws-ink: #07272d; --ea-ws-text: #16282d; font-family: var(--font-body--family); color: var(--ea-ws-text); }
+  .ea-ws p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+  .ea-ws__wrap { max-width: 1200px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); box-sizing: border-box; }
+  .ea-ws__narrow { max-width: 880px; }
+  .ea-ws__part { padding-block: 72px; }
+  .ea-ws__part--tint { background: #edf6f8; }
+  .ea-ws__part--light { background: #d5ebee; }
+  .ea-ws__part--dark { background: #07272d; color: #fff; }
+  .ea-ws__part--dark p { color: #d5ebee; }
+  .ea-ws__part--petrol { background: #115e67; color: #fff; }
+  .ea-ws__part--petrol p { color: #fff; }
+  .ea-ws__part--benefits { padding-block: 48px; border-bottom: 1px solid #e3eaec; }
+
+  .ea-ws__topbar { margin: 0 !important; padding: 10px 16px; background: #001e26; color: #fff !important; text-align: center; font-size: 15px !important; }
+  .ea-ws__menu { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 40px; padding: 14px 16px; border-bottom: 1px solid #e3eaec; }
+  .ea-ws__menu a { font-size: 15px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ea-ws-ink); text-decoration: none; }
+  .ea-ws__menu a:hover { color: #b83a00; }
+
+  /* titles: one heading scale for the whole site */
+  .ea-ws__h1 { font-family: var(--font-heading--family); font-weight: 400; font-size: 32px; line-height: 1.25; color: var(--ea-ws-ink); margin: 0; }
+  .ea-ws__h2 { font-family: var(--font-heading--family); font-weight: 500; font-size: 30px; line-height: 1.25; color: var(--ea-ws-ink); margin: 0 0 28px; }
+  .ea-ws__part--dark .ea-ws__h2, .ea-ws__part--dark .ea-ws__h3, .ea-ws__part--petrol .ea-ws__h2 { color: #fff; }
+  .ea-ws__h3 { font-family: var(--font-heading--family); font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--ea-ws-ink); margin: 0 0 10px; }
+  @media screen and (max-width: 1199px) { .ea-ws__h2 { font-size: 28px; } }
+  @media screen and (max-width: 989px) { .ea-ws__h2 { font-size: 24px; } .ea-ws__part { padding-block: 56px; } }
+  @media screen and (max-width: 749px) { .ea-ws__h1 { font-size: 24px; } }
+
+  /* buttons: Roboto capitals, bold, 19 px, white on #fd5000 */
+  .ea-ws__btn { display: inline-block; font-family: var(--font-body--family); font-weight: 700; font-size: 1.1875rem; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: #fd5000; padding: 14px 32px; border-radius: 4px; text-decoration: none; border: 0; cursor: pointer; text-align: center; }
+  .ea-ws__btn:hover { background: #e04700; color: #fff; }
+  .ea-ws__btn--light { background: #fff; color: var(--ea-ws-ink); box-shadow: inset 0 0 0 2px var(--ea-ws-ink); }
+  .ea-ws__btn--light:hover { background: var(--ea-ws-ink); color: #fff; }
+  .ea-ws__btn--card { display: block; padding: 12px 14px; }
+  .ea-ws__buttons { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+  .ea-ws__textlink { color: #b83a00; font-weight: 500; text-decoration: none; }
+  .ea-ws__textlink:hover { text-decoration: underline; }
+  .ea-ws__part--dark .ea-ws__textlink { color: #ffb38a; }
+
+  /* hero: photo with a white text box */
+  .ea-ws__hero { position: relative; min-height: 440px; display: flex; align-items: center; justify-content: flex-end; padding: 40px clamp(16px, 4vw, 40px); box-sizing: border-box; }
+  .ea-ws__hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+  .ea-ws__hero-box { position: relative; max-width: 480px; background: rgb(255 255 255 / 0.94); padding: 36px 40px; border-radius: 4px; }
+  @media screen and (max-width: 749px) {
+    .ea-ws__hero { display: block; min-height: 0; padding: 0; }
+    .ea-ws__hero-img { position: static; height: 220px; display: block; }
+    .ea-ws__hero-box { max-width: none; padding: 28px 16px; }
+  }
+
+  /* buyer cards */
+  .ea-ws__buyers { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  @media screen and (max-width: 989px) { .ea-ws__buyers { grid-template-columns: 1fr; max-width: 560px; } }
+  .ea-ws__buyer { background: #fff; border: 1px solid #e3eaec; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .ea-ws__buyer-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .ea-ws__buyer-text { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .ea-ws__buyer-text .ea-ws__textlink { margin-top: auto; padding-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 15px; font-weight: 700; }
+  .ea-ws__tags { list-style: none; padding: 0; margin: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ea-ws__tags li { font-size: 13px; padding: 3px 10px; border-radius: 12px; background: #edf6f8; color: var(--ea-ws-ink); }
+
+  /* benefits */
+  .ea-ws__benefits { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  @media screen and (max-width: 989px) { .ea-ws__benefits { grid-template-columns: repeat(2, 1fr); } }
+  @media screen and (max-width: 560px) { .ea-ws__benefits { grid-template-columns: 1fr; } }
+  .ea-ws__benefit { display: flex; gap: 16px; align-items: flex-start; }
+  .ea-ws__benefit p { margin: 0; }
+  .ea-ws__icon { color: #001e26; flex-shrink: 0; }
+
+  /* product range: 3 cards visible on computers, arrows; swipe row on phones */
+  .ea-ws__range-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .ea-ws__arrows { display: flex; gap: 8px; margin-bottom: 28px; }
+  .ea-ws__arrow { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #001e26; color: #fff; font-size: 20px; cursor: pointer; }
+  .ea-ws__range { list-style: none; padding: 0 0 8px; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  @media screen and (max-width: 989px) { .ea-ws__range { grid-auto-columns: calc((100% - 24px) / 2); } }
+  @media screen and (max-width: 749px) { .ea-ws__range { grid-auto-columns: 80%; } .ea-ws__arrows { display: none; } }
+  .ea-ws__card { scroll-snap-align: start; perspective: 1400px; }
+  .ea-ws__card-inner { position: relative; height: 100%; display: grid; transition: transform 0.5s; transform-style: preserve-3d; }
+  .ea-ws__card.is-flipped .ea-ws__card-inner { transform: rotateY(180deg); }
+  .ea-ws__face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; border: 1px solid #e3eaec; border-radius: 8px; padding: 16px 16px 20px; display: flex; flex-direction: column; }
+  .ea-ws__face--back { transform: rotateY(180deg); background: #edf6f8; padding: 24px; }
+  .ea-ws__card-img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; margin-bottom: 16px; }
+  .ea-ws__card-line { font-size: 15px !important; }
+  .ea-ws__card-actions { margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+  .ea-ws__flip { background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: var(--ea-ws-ink); text-decoration: underline; cursor: pointer; text-align: left; }
+  .ea-ws__flip--back { margin-top: auto; padding-top: 16px; }
+  .ea-ws__back-text ul { margin: 0; padding-inline-start: 18px; }
+  .ea-ws__back-text li, .ea-ws__back-text p { font-size: 15px; line-height: 1.55; margin: 0 0 8px; }
+  @media (prefers-reduced-motion: reduce) { .ea-ws__card-inner { transition: none; } }
+
+  /* how to buy */
+  .ea-ws__routes { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+  @media screen and (max-width: 989px) { .ea-ws__routes { grid-template-columns: 1fr; } }
+  .ea-ws__route .ea-ws__btn { margin-top: 12px; }
+  .ea-ws__steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 32px; }
+  @media screen and (max-width: 560px) { .ea-ws__steps { grid-template-columns: 1fr; } }
+  .ea-ws__step-title { font-family: var(--font-heading--family); font-weight: 500; font-size: 21px; line-height: 1.3; color: #fff; margin: 0 0 8px; display: flex; align-items: baseline; gap: 12px; }
+  .ea-ws__num { font-weight: 400; font-size: 28.8px; line-height: 1; color: #fd5000; }
+
+  /* sample box + form */
+  .ea-ws__split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .ea-ws__split--form { align-items: start; grid-template-columns: 5fr 7fr; }
+  @media screen and (max-width: 989px) { .ea-ws__split, .ea-ws__split--form { grid-template-columns: 1fr; gap: 32px; } }
+  .ea-ws__split-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; display: block; }
+  .ea-ws__rte p { margin: 0 0 12px; }
+  .ea-ws__part--petrol .ea-ws__btn { margin-top: 12px; }
+  .ea-ws__lead { font-size: 18px !important; }
+  .ea-ws__founders { margin: 20px 0 0; }
+  .ea-ws__founders-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; display: block; }
+  .ea-ws__founders figcaption { font-size: 15px; margin-top: 10px; }
+  .ea-ws__form-box { background: #fff; padding: 32px; border-radius: 4px; }
+  @media screen and (max-width: 749px) { .ea-ws__form-box { padding: 20px 16px; } }
+  .ea-ws__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  @media screen and (max-width: 560px) { .ea-ws__fields { grid-template-columns: 1fr; } }
+  .ea-ws__field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ea-ws-ink); }
+  .ea-ws__field--wide { grid-column: 1 / -1; }
+  .ea-ws__field input, .ea-ws__field select, .ea-ws__field textarea { font-family: var(--font-body--family); font-size: 16px; font-weight: 400; padding: 10px 12px; border: 1px solid #7d9196; border-radius: 4px; background: #fff; color: var(--ea-ws-text); min-height: 44px; box-sizing: border-box; }
+  .ea-ws__small, .ea-ws__small p { font-size: 13px !important; color: #3f5054; margin: 12px 0 0 !important; }
+  .ea-ws__privacy a { color: #b83a00; }
+  .ea-ws__ok { background: #edf6f8; padding: 12px 16px; border-radius: 4px; font-weight: 500; }
+  .ea-ws__err { color: #a12a00; margin-bottom: 12px; }
+
+  /* questions */
+  .ea-ws__faq { border-top: 1px solid #c9d8db; padding: 16px 0; }
+  .ea-ws__faq:last-of-type { border-bottom: 1px solid #c9d8db; }
+  .ea-ws__faq summary { font-weight: 500; font-size: 17px; color: var(--ea-ws-ink); cursor: pointer; }
+  .ea-ws__faq .ea-ws__rte { margin-top: 10px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "EA wholesale page",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "topbar", "label": "Top bar" },
+    { "type": "text", "id": "menu_range", "label": "Menu: product range", "default": "Product range" },
+    { "type": "text", "id": "menu_how", "label": "Menu: how to buy", "default": "How to buy" },
+    { "type": "text", "id": "menu_contact", "label": "Menu: contact", "default": "Contact" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero photo" },
+    { "type": "text", "id": "hero_title", "label": "Page title (H1)" },
+    { "type": "text", "id": "hero_button_1", "label": "Button to the products", "default": "Explore products" },
+    { "type": "text", "id": "quote_label", "label": "Every quote button and link", "default": "Request a quote" },
+    { "type": "text", "id": "buyers_title", "label": "Buyer cards: title" },
+    { "type": "text", "id": "range_title", "label": "Product range: title" },
+    { "type": "text", "id": "amazon_label", "label": "Product card: Amazon button (empty = no button)" },
+    { "type": "text", "id": "details_label", "label": "Product card: details button", "default": "More details" },
+    { "type": "text", "id": "back_label", "label": "Product card back: return button", "default": "Back" },
+    { "type": "text", "id": "how_title", "label": "How to buy: title" },
+    { "type": "text", "id": "route1_title", "label": "Route 1: title" },
+    { "type": "text", "id": "route1_text", "label": "Route 1: text" },
+    { "type": "text", "id": "route2_title", "label": "Route 2: title" },
+    { "type": "text", "id": "route2_text", "label": "Route 2: text" },
+    { "type": "checkbox", "id": "catalogue_show", "label": "Show the trade catalogue section", "default": false },
+    { "type": "text", "id": "catalogue_title", "label": "Catalogue: title" },
+    { "type": "text", "id": "catalogue_text", "label": "Catalogue: text" },
+    { "type": "text", "id": "sample_title", "label": "Sample box: title" },
+    { "type": "richtext", "id": "sample_text", "label": "Sample box: text" },
+    { "type": "image_picker", "id": "sample_image", "label": "Sample box: photo" },
+    { "type": "text", "id": "sample_button", "label": "Sample box: button" },
+    { "type": "text", "id": "sample_choice", "label": "Sample box button selects in the form" },
+    { "type": "text", "id": "form_title", "label": "Form: title" },
+    { "type": "text", "id": "form_line", "label": "Form: first line" },
+    { "type": "image_picker", "id": "founders_image", "label": "Form: founders photo" },
+    { "type": "text", "id": "founders_caption", "label": "Form: photo caption" },
+    { "type": "text", "id": "markets", "label": "Form: markets (comma separated)" },
+    { "type": "text", "id": "roles", "label": "Form: I'm enquiring as (comma separated)" },
+    { "type": "text", "id": "products_placeholder", "label": "Form: example in the products field" },
+    { "type": "text", "id": "form_note", "label": "Form: note under the button" },
+    { "type": "richtext", "id": "privacy", "label": "Form: privacy line" },
+    { "type": "text", "id": "success_text", "label": "Form: thank-you message" },
+    { "type": "text", "id": "faq_title", "label": "Questions: title" }
+  ],
+  "blocks": [
+    { "type": "buyer", "name": "Buyer card", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "text", "label": "Text" },
+      { "type": "text", "id": "tags", "label": "Gift ideas (comma separated)" },
+      { "type": "text", "id": "link_label", "label": "Link text" },
+      { "type": "text", "id": "link", "label": "Link (#range or #quote)" },
+      { "type": "text", "id": "form_choice", "label": "Link selects in the form" }
+    ] },
+    { "type": "benefit", "name": "Benefit", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "pen", "label": "Pen" }, { "value": "box", "label": "Box" }, { "value": "gift", "label": "Gift" }, { "value": "stack", "label": "Stack" } ], "default": "pen" },
+      { "type": "text", "id": "title", "label": "Bold words" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] },
+    { "type": "product", "name": "Product card", "settings": [
+      { "type": "product", "id": "product", "label": "Product (photo and Amazon link)" },
+      { "type": "image_picker", "id": "image", "label": "Photo (optional, instead of the product photo)" },
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "line", "label": "One line" },
+      { "type": "richtext", "id": "details", "label": "Back of the card" }
+    ] },
+    { "type": "step", "name": "Volume order step", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] },
+    { "type": "faq", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Answer" }
+    ] }
+  ],
+  "presets": [ { "name": "EA wholesale page" } ]
+}
+{% endschema %}

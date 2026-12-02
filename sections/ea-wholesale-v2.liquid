@@ -1,0 +1,860 @@
+{%- comment -%}
+  Eagle & Ash wholesale page, VERSION 2 (draft 26 Nov 2026, work copy only; template page.wholesale-v2, opened with
+  ?view=wholesale-v2). Version 1 (sections/ea-wholesale.liquid) stays unchanged so the two can be compared.
+  Anu's changes of 26 Nov 2026: the sample box line replaces the site's top bar on this page; hero and trust strip are
+  the homepage sections (template); page menu in orange below them; one "Buy on Amazon Business" button under the
+  range; how to buy = three blocks (two routes + the quote button) on white, then the four steps on the About page
+  line; sample box with price; questions in the homepage FAQ style.
+  This section: top bar text · page menu · buyer cards · how to buy + steps · sample box · form · questions · product range.
+  Round 2 (Anu, 26 Nov evening): range moved last; how to buy = Amazon Business link + wholesale from 50 pieces with a
+  contact button; sample box light blue with the big eagle and a lighter photo; menu smaller and not bold.
+  Design rules (07_Website/CLAUDE.md): Lora titles, Roboto text, H2 30/28/24, H3 22, buttons Roboto 19 px bold caps.
+  Reuses the classes of sections/ea-about-process.liquid (step line) and snippets/ea-home-faq.liquid (questions).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign form_id = 'ea-ws2-form-' | append: section.id
+-%}
+<div class="ea-ws ea-ws2" id="ea-ws-{{ section.id }}">
+  {%- comment -%} The sample box line replaces the site's top bar text on this page (draft: swapped by script; the live
+  version would do it in blocks/_announcement.liquid) {%- endcomment -%}
+  {%- if s.topbar != blank -%}
+    <script>
+      (() => {
+        const t = document.querySelector('.announcement-bar__text');
+        if (!t) return;
+        t.innerHTML = '<span class="announcement-bar__text-wide">{{ s.topbar | escape }}</span><span class="announcement-bar__text-phone">{{ s.topbar_phone | default: s.topbar | escape }}</span>';
+        const a = document.querySelector('.announcement-bar__link');
+        if (a) {
+          /* on this page the bar leads to the sample bundle, not to the e-mail sign-up pop-up of the other pages */
+          a.removeAttribute('data-ea-open-signup'); a.removeAttribute('aria-haspopup');
+          const b = a.cloneNode(true); a.replaceWith(b);
+          b.href = '#sample-box'; b.querySelector('.visually-hidden').textContent = {{ s.topbar | json }};
+        }
+        /* Anu, 1 Dec 2026: on this page the top bar is orange and stays at the top while scrolling; the sticky header
+           sits right under it, so it needs the bar's height */
+        const bar = document.querySelector('.shopify-section:has(> .announcement-bar)');
+        if (bar) {
+          const setH = () => document.body.style.setProperty('--ea-ws2-bar-h', bar.offsetHeight + 'px');
+          setH(); window.addEventListener('resize', setH);
+        }
+      })();
+    </script>
+  {%- endif -%}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* rows of the product cards start at the same height (Anu, 1 Dec 2026): the description and the "why" line
+         get the height of the tallest one in the row */
+      var cards = [].slice.call(document.querySelectorAll('.ea-ws2__range .ea-ws__card'));
+      function level() {
+        ['.ea-ws__h3', '.ea-ws2__see-also-row', '.ea-ws__card-line', '.ea-ws2__why'].forEach(function (sel) {
+          var els = cards.map(function (c) { return c.querySelector(sel); }).filter(Boolean);
+          els.forEach(function (e) { e.style.minHeight = ''; });
+          var h = Math.max.apply(null, els.map(function (e) { return e.offsetHeight; }).concat([0]));
+          els.forEach(function (e) { e.style.minHeight = h + 'px'; });
+        });
+      }
+      if (cards.length) { level(); window.addEventListener('resize', level); if (document.fonts) document.fonts.ready.then(level); }
+    });
+  </script>
+
+  {%- if s.sample_bar != blank -%}
+    {%- comment -%} Anu, 1 Dec 2026: an orange strip that stays in its place, above the page menu (it does not move) {%- endcomment -%}
+    <a class="ea-ws2__sample-bar" href="#sample-box"><span class="ea-ws2__sample-bar-long">{{ s.sample_bar | escape }}</span><span class="ea-ws2__sample-bar-short">{{ s.sample_bar_short | default: s.sample_bar | escape }}</span> →</a>
+  {%- endif -%}
+  <nav class="ea-ws2__menu" aria-label="Wholesale page">
+    <a href="#range">{{ s.menu_range | escape }}</a>
+    <a href="#how-to-buy">{{ s.menu_how | escape }}</a>
+    <a href="#quote">{{ s.menu_contact | escape }}</a>
+  </nav>
+
+  {%- comment -%} Buyer cards (white) {%- endcomment -%}
+  <section class="ea-ws__part" id="how-to-buy" aria-labelledby="ea-ws2-buyers">
+    <div class="ea-ws__wrap">
+      <h2 class="ea-ws__h2" id="ea-ws2-buyers">{%- render 'ea-accent-text', text: s.buyers_title -%}</h2>
+      <ul class="ea-ws__buyers ea-ws2__buyers" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'buyer' -%}{%- continue -%}{%- endif -%}
+          <li class="ea-ws__buyer" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: class: 'ea-ws__buyer-img', loading: 'lazy', widths: '450, 700, 900', sizes: '(min-width: 750px) 520px, 100vw' }}
+            {%- endif -%}
+            <div class="ea-ws__buyer-text">
+              <h3 class="ea-ws__h3">{{ block.settings.title | escape }}</h3>
+              {%- comment -%} words between two stars: dark orange, e.g. "*valid resale certificate*" (Anu, 1 Dec 2026) {%- endcomment -%}
+              <p>{%- render 'ea-accent-text', text: block.settings.text -%}</p>
+              {%- if block.settings.tags != blank -%}
+                <ul class="ea-ws__tags" role="list" aria-label="Gift ideas">
+                  {%- assign tags = block.settings.tags | split: ',' -%}
+                  {%- for t in tags -%}<li>{{ t | strip | escape }}</li>{%- endfor -%}
+                </ul>
+              {%- endif -%}
+              {%- case block.settings.style -%}
+                {%- when 'amazon', 'amazon_white' -%}
+                  {%- if s.amazon_url != blank -%}
+                    <a class="ea-ws__btn ea-ws2__card-btn{% if block.settings.style == 'amazon_white' %} ea-ws2__btn--white{% endif %}" href="{{ s.amazon_url }}" target="_blank" rel="noopener">{{ block.settings.link_label | default: s.amazon_label | escape }}<span class="visually-hidden"> (opens Amazon.com in a new tab)</span></a>
+                  {%- endif -%}
+                {%- when 'white', 'orange' -%}
+                  <a class="ea-ws__btn ea-ws2__card-btn{% if block.settings.style == 'white' %} ea-ws2__btn--white{% endif %}" href="{{ block.settings.link | default: '#quote' }}"{% if block.settings.form_choice != blank %} data-ea-ws-as="{{ block.settings.form_choice | escape }}"{% endif %}>{{ block.settings.link_label | escape }}</a>
+                {%- else -%}
+                  <a class="ea-ws__textlink" href="{{ block.settings.link | default: '#quote' }}"{% if block.settings.form_choice != blank %} data-ea-ws-as="{{ block.settings.form_choice | escape }}"{% endif %}>{{ block.settings.link_label | escape }} →</a>
+              {%- endcase -%}
+              {%- comment -%} always there (empty = same height), so the buttons of the two cards stay level {%- endcomment -%}
+              <p class="ea-ws2__card-note"{% if block.settings.note == blank %} aria-hidden="true"{% endif %}>{{ block.settings.note }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} Order (Anu, 1 Dec 2026, round 22): who we work with -> range -> proofs strip -> sample bundle -> how a direct order works -> quote form -> questions {%- endcomment -%}
+  {%- comment -%} Product range: cards with the wholesale facts per product (no flip since 30 Nov), below the sample box (Anu, 30 Nov round 8) {%- endcomment -%}
+  <section class="ea-ws__part ea-ws2__range-part" id="range" aria-labelledby="ea-ws2-range">
+    <div class="ea-ws__wrap">
+      <div class="ea-ws__range-head">
+        <h2 class="ea-ws__h2" id="ea-ws2-range">{%- render 'ea-accent-text', text: s.range_title -%}</h2>
+        <div class="ea-ws__arrows">
+          <button type="button" class="ea-ws__arrow" data-ea-ws-scroll="-1" aria-label="Previous products">←</button>
+          <button type="button" class="ea-ws__arrow" data-ea-ws-scroll="1" aria-label="Next products">→</button>
+        </div>
+      </div>
+      {%- if s.range_intro != blank -%}<p class="ea-ws2__range-intro">{{ s.range_intro | escape }}</p>{%- endif -%}
+      {%- if s.range_note != blank -%}<p class="ea-ws2__range-note">{{ s.range_note | escape }}</p>{%- endif -%}
+      <ul class="ea-ws__range ea-ws2__range" role="list" data-ea-ws-row tabindex="0" aria-label="Product range">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'product' -%}{%- continue -%}{%- endif -%}
+          {%- assign p = block.settings.product -%}
+          <li class="ea-ws__card"{% if p != blank %} data-ea-ws-handle="{{ p.handle }}"{% endif %} {{ block.shopify_attributes }}>
+            <div class="ea-ws__card-inner">
+              <div class="ea-ws__face ea-ws__face--front">
+                {%- assign img = block.settings.image | default: p.featured_image -%}
+                {%- if img != blank -%}
+                  <div class="ea-ws2__card-media">{{ img | image_url: width: 700 | image_tag: class: 'ea-ws__card-img', loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 30vw, 80vw', alt: block.settings.name }}</div>
+                {%- endif -%}
+                <h3 class="ea-ws__h3">{{ block.settings.name | escape }}</h3>
+                {%- comment -%} Anu, 1 Dec 2026: the link to the other pouch right under the title; the row is there on every card, so the rows stay level {%- endcomment -%}
+                <p class="ea-ws2__see-also-row">
+                  {%- if block.settings.see_also != blank and block.settings.see_also_label != blank -%}
+                    <a class="ea-ws__textlink ea-ws2__see-also" href="#range" data-ea-ws-goto="{{ block.settings.see_also.handle }}">{{ block.settings.see_also_label | escape }} →</a>
+                  {%- endif -%}
+                </p>
+                <p class="ea-ws__card-line">{{ block.settings.line | escape }}</p>
+                {%- comment -%} Wholesale facts per product (Anu, 30 Nov: "crucial info listed below the product, so it looks
+                  different from our shop cards"). Retail price = the website price, which follows the Amazon price. {%- endcomment -%}
+                {%- comment -%} Always "from" + the lowest variant price (Anu, 30 Nov: the same word on every card) {%- endcomment -%}
+                {%- capture ea_price -%}{%- if p != blank -%}from {{ p.price_min | money_without_trailing_zeros }}{%- endif -%}{%- endcapture -%}
+                <dl class="ea-ws2__specs">
+                  {%- liquid
+                    assign ea_vs = blank
+                    if block.settings.variants != blank
+                      assign ea_vs = block.settings.variants | split: ','
+                    elsif p != blank and p.has_only_default_variant == false
+                      assign ea_vs = p.options_with_values.first.values
+                    endif
+                  -%}
+                  {%- if ea_vs != blank -%}<div class="ea-ws2__spec"><dt>{{ s.spec_variants | escape }}</dt><dd class="ea-ws2__spec-cols">{%- for v in ea_vs -%}<span class="ea-ws2__spec-line">{{ v | strip | escape }}</span>{%- endfor -%}</dd></div>{%- endif -%}
+                  {%- if block.settings.colours != blank -%}<div class="ea-ws2__spec"><dt>{{ s.spec_colours | escape }}</dt><dd>{{ block.settings.colours | escape }}</dd></div>{%- endif -%}
+                  {%- if block.settings.pack != blank -%}<div class="ea-ws2__spec ea-ws2__spec--pack"><dt>{{ s.spec_pack | escape }}</dt><dd>{{ block.settings.pack | escape }}</dd></div>{%- endif -%}
+                  {%- if ea_price != blank -%}<div class="ea-ws2__spec"><dt>{{ s.spec_retail | escape }}</dt><dd>{{ ea_price }}</dd></div>{%- endif -%}
+                  {%- if block.settings.wholesale != blank -%}<div class="ea-ws2__spec"><dt>{{ s.spec_wholesale | escape }}</dt><dd>{{ block.settings.wholesale | escape }}</dd></div>{%- endif -%}
+                  {%- if block.settings.min_order != blank -%}<div class="ea-ws2__spec"><dt>{{ s.spec_min | escape }}</dt><dd>{{ block.settings.min_order | escape }}</dd></div>{%- endif -%}
+                  {%- if block.settings.carton != blank -%}<div class="ea-ws2__spec"><dt>{{ s.spec_carton | escape }}</dt><dd>{{ block.settings.carton | escape }}</dd></div>{%- endif -%}
+                  {%- if block.settings.markets != blank -%}<div class="ea-ws2__spec"><dt>{{ s.spec_markets | escape }}</dt><dd>{{ block.settings.markets | escape }}</dd></div>{%- endif -%}
+                  {%- if block.settings.made_in != blank -%}<div class="ea-ws2__spec"><dt>{{ s.spec_made | escape }}</dt><dd>{{ block.settings.made_in | escape }}</dd></div>{%- endif -%}
+                </dl>
+                {%- comment -%} Anu, 1 Dec 2026: "why it's different" as the last part of the card {%- endcomment -%}
+                {%- if block.settings.why != blank -%}<p class="ea-ws2__why"><span class="ea-ws2__why-label">{{ s.why_label | escape }}</span>{{ block.settings.why | escape }}</p>{%- endif -%}
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if s.range_cta != blank -%}
+        <div class="ea-ws2__range-cta">
+          {%- if s.range_cta_line != blank -%}<p>{{ s.range_cta_line | escape }}</p>{%- endif -%}
+          <a class="ea-ws__btn" href="#quote" data-ea-ws-as="{{ s.range_cta_choice | escape }}">{{ s.range_cta | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- comment -%} Anu, 1 Dec 2026: the same proofs strip as on the About page, below the product range {%- endcomment -%}
+  {%- if s.proof_1_title != blank -%}
+    <div class="ea-about-proofs ea-ws2__proofs">
+      <ul class="ea-about-proofs__list" role="list">
+        {%- for n in (1..3) -%}
+          {%- liquid
+            assign k_i = 'proof_' | append: n | append: '_icon'
+            assign k_t = 'proof_' | append: n | append: '_title'
+            assign k_x = 'proof_' | append: n | append: '_text'
+          -%}
+          {%- if s[k_t] != blank -%}
+            <li>
+              {%- if s[k_i] != blank -%}{{ s[k_i] | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48 }}{%- endif -%}
+              <p class="ea-about-proofs__title">{{ s[k_t] | escape }}</p>
+              <p class="ea-about-proofs__text">{{ s[k_x] | escape }}</p>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Sample box (light blue above the eagle's wings, white below; big eagle #d5ebee behind it as on the homepage 'Why' band) {%- endcomment -%}
+  <section class="ea-ws__part ea-ws2__sample" id="sample-box" aria-labelledby="ea-ws2-sample">
+    {%- comment -%} Anu, 1 Dec 2026 (round 18): the eagle at the bottom of the blue block, in the same place as on About
+      ("Inside the workshops."): point on the bottom edge at 62 % {%- endcomment -%}
+    {%- render 'ea-eagle-mark', class: 'ea-ws2__eagle' -%}
+    <div class="ea-ws__wrap ea-ws2__sample-inner ea-ws2__title-wrap">
+      <h2 class="ea-ws__h2" id="ea-ws2-sample">{%- render 'ea-accent-text', text: s.sample_title -%}</h2>
+    </div>
+    {%- comment -%} Anu, 1 Dec 2026: a faint line under the title (as "Who makes what." on About); the two boxes as cards
+      side by side, photo on top and the contents below, one item per line; price and button under the cards {%- endcomment -%}
+    <div class="ea-ws__wrap ea-ws2__sample-inner ea-ws2__sample-body">
+      <div class="ea-ws2__sample-intro">
+        <div class="ea-ws__rte">{{ s.sample_text }}</div>
+        {%- if s.sample_credit != blank -%}
+          <p class="ea-ws2__credit">{{ s.sample_credit | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if s.sample_1 != blank or s.sample_2 != blank -%}
+        <div class="ea-ws2__boxes">
+          {%- for n in (1..2) -%}
+            {%- liquid
+              assign key = 'sample_' | append: n
+              assign body = s[key]
+              assign k_img = key | append: '_image'
+              assign k_link = key | append: '_link'
+              assign k_choice = key | append: '_choice'
+              assign img = s[k_img]
+              assign link = s[k_link]
+              assign choice = s[k_choice]
+            -%}
+            {%- liquid
+              assign k_title = key | append: '_title'
+              assign k_val = key | append: '_value_items'
+              if n == 1
+                assign val_min = 0
+                assign val_max = 0
+              endif
+              assign total = 0
+              assign items = s[k_val] | split: ';'
+              for it in items
+                assign parts = it | split: '='
+                assign h = parts[0] | strip
+                assign vt = parts[1] | strip
+                assign pr = all_products[h]
+                if pr != blank
+                  assign price = pr.price
+                  if vt != blank
+                    for v in pr.variants
+                      if v.title == vt
+                        assign price = v.price
+                      endif
+                    endfor
+                  endif
+                  assign total = total | plus: price
+                endif
+              endfor
+              if total > 0
+                if val_min == 0 or total < val_min
+                  assign val_min = total
+                endif
+                if total > val_max
+                  assign val_max = total
+                endif
+              endif
+            -%}
+            {%- if body != blank -%}
+              <div class="ea-ws2__box">
+                {%- if img != blank -%}
+                  {{ img | image_url: width: 1000 | image_tag: class: 'ea-ws2__box-img', loading: 'lazy', alt: s[k_title], widths: '500, 750, 1000', sizes: '(min-width: 990px) 560px, 100vw' }}
+                {%- endif -%}
+                <div class="ea-ws2__box-body ea-ws__rte">
+                  {%- comment -%} Anu, 1 Dec 2026: the retail value in brackets after the title (instead of a "Choose bundle" link) {%- endcomment -%}
+                  {%- if s[k_title] != blank -%}<h3>{{ s[k_title] | escape }}</h3>{%- endif -%}
+                  {{ body }}
+                  {%- comment -%} Anu, 1 Dec 2026: the retail value as the last line of the card, in brackets, not a list point {%- endcomment -%}
+                  {%- if total > 0 -%}<p class="ea-ws2__box-total">({{ s.sample_value_label | capitalize | escape }} {{ total | money }})</p>{%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <div class="ea-ws2__sample-foot">
+        {%- if s.sample_price != blank -%}
+          <p class="ea-ws2__price">{{ s.sample_price | escape }}</p>
+        {%- endif -%}
+        {%- comment -%} Anu, 2 Dec 2026: sample bundles "coming soon", no way to order yet: an empty button text hides the button (old text: "Request a sample bundle") {%- endcomment -%}
+        {%- if s.sample_button != blank -%}
+        <a class="ea-ws__btn" href="#quote" data-ea-ws-as="{{ s.sample_choice | escape }}">{{ s.sample_button | escape }}</a>
+        {%- endif -%}
+        {%- comment -%} Anu, 2 Dec 2026: collect shops that want a sample bundle when it is available. A Shopify contact form (an email to our store address), not a mailing list: no consumer welcome email, no marketing consent needed {%- endcomment -%}
+        {%- if s.notify_button != blank -%}
+          <div class="ea-ws2__notify">
+            {%- form 'contact', id: 'ea-ws2-notify', class: 'ea-ws2__notify-form' -%}
+              <input type="hidden" name="contact[Page]" value="Wholesale: sample bundle waitlist">
+              <input type="hidden" name="contact[body]" value="Please tell me when the sample bundles are available.">
+              {%- if form.posted_successfully? -%}
+                <p class="ea-ws__ok ea-ws2__notify-ok" role="status" tabindex="-1" data-ea-ws-ok="ea-ws2-notify" hidden>{{ s.notify_ok | escape }}</p>
+              {%- endif -%}
+              {%- if s.notify_text != blank -%}<p class="ea-ws2__notify-text">{{ s.notify_text | escape }}</p>{%- endif -%}
+              <div class="ea-ws2__notify-row">
+                <label class="ea-ws__field">Email *<input type="email" name="contact[email]" required autocomplete="email"></label>
+                <label class="ea-ws__field">Shop name<input type="text" name="contact[Shop or company]" autocomplete="organization"></label>
+                <button type="submit" class="ea-ws__btn">{{ s.notify_button | escape }}</button>
+              </div>
+              {%- if s.notify_note != blank -%}<p class="ea-ws2__notify-note">{{ s.notify_note | escape }}</p>{%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} How to buy: white; two routes (Amazon Business link, contact button), then the four steps on the About page line {%- endcomment -%}
+  <section class="ea-ws__part ea-ws__part--tint ea-ws2__how" id="how-it-works" aria-labelledby="ea-ws2-how">
+    <div class="ea-ws__wrap">
+      <h2 class="ea-ws__h2" id="ea-ws2-how">{%- render 'ea-accent-text', text: s.how_title -%}</h2>
+      {%- if s.route1_title != blank or s.route2_title != blank -%}
+      <div class="ea-ws2__routes">
+        <div class="ea-ws2__route">
+          <h3 class="ea-ws__h3">{{ s.route1_title | escape }}</h3>
+          <p>{{ s.route1_text | escape }}</p>
+          {%- if s.amazon_label != blank and s.amazon_url != blank -%}
+            <a class="ea-ws__btn" href="{{ s.amazon_url }}" target="_blank" rel="noopener">{{ s.amazon_label | escape }}<span class="visually-hidden"> (opens Amazon.com in a new tab)</span></a>
+          {%- endif -%}
+        </div>
+        <div class="ea-ws2__route">
+          <h3 class="ea-ws__h3">{{ s.route2_title | escape }}</h3>
+          <p>{{ s.route2_text | escape }}</p>
+          <a class="ea-ws__btn ea-ws2__btn--white" href="#quote" data-ea-ws-as="">{{ s.route2_button | default: s.quote_label | escape }}</a>
+        </div>
+      </div>
+      {%- endif -%}
+      <div class="ea-about-process ea-ws2__process">
+        {%- if s.steps_title != blank -%}
+          <h3 class="ea-ws2__steps-title">{{ s.steps_title | escape }}</h3>
+        {%- endif -%}
+        {%- liquid
+          assign ea_steps = 0
+          for block in section.blocks
+            if block.type == 'step'
+              assign ea_steps = ea_steps | plus: 1
+            endif
+          endfor
+          assign ea_n = 0
+        -%}
+        <ol class="ea-about-process__track" role="list" style="--ea-steps: {{ ea_steps }};">
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'step' -%}{%- continue -%}{%- endif -%}
+            {%- assign ea_n = ea_n | plus: 1 -%}
+            <li class="ea-about-process__step" {{ block.shopify_attributes }}>
+              <span class="ea-about-process__marker{% if ea_n == ea_steps %} ea-about-process__marker--eagle{% endif %}" aria-hidden="true">
+                {%- if ea_n == ea_steps -%}{%- render 'ea-eagle-mark' -%}{%- endif -%}
+              </span>
+              <p class="ea-about-process__label">{{ block.settings.title | escape }}</p>
+              <p class="ea-about-process__caption">{{ block.settings.text | escape }}</p>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Quote form (Shopify contact form: every field arrives in the store's email) {%- endcomment -%}
+  <section class="ea-ws__part ea-ws2__quote" id="quote" aria-labelledby="ea-ws2-form-title">
+    <div class="ea-ws__wrap ea-ws2__title-wrap">
+      <h2 class="ea-ws__h2" id="ea-ws2-form-title">{%- render 'ea-accent-text', text: s.form_title -%}</h2>
+    </div>
+    <div class="ea-ws__wrap ea-ws__split ea-ws__split--form">
+      <div>
+        <p class="ea-ws__lead">{{ s.form_line | escape }}</p>
+        {%- if s.founders_image != blank -%}
+          <figure class="ea-ws__founders">
+            {{ s.founders_image | image_url: width: 900 | image_tag: class: 'ea-ws__founders-img', loading: 'lazy', widths: '450, 700, 900', sizes: '(min-width: 990px) 40vw, 100vw' }}
+            {%- if s.founders_caption != blank -%}<figcaption>{{ s.founders_caption | escape }}</figcaption>{%- endif -%}
+          </figure>
+        {%- endif -%}
+      </div>
+      <div class="ea-ws__form-box ea-ws2__form-box">
+        {%- form 'contact', id: form_id, class: 'ea-ws__form' -%}
+          <input type="hidden" name="contact[Page]" value="Wholesale">
+          {%- if form.posted_successfully? -%}
+            <p class="ea-ws__ok" role="status" tabindex="-1" autofocus data-ea-ws-ok="quote">{{ s.success_text | escape }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="ea-ws__err" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="ea-ws__fields">
+            <label class="ea-ws__field">Name *<input type="text" name="contact[name]" autocomplete="name" required></label>
+            <label class="ea-ws__field">Business email *<input type="email" name="contact[email]" autocomplete="email" required></label>
+            <label class="ea-ws__field">Shop / company *<input type="text" name="contact[Shop or company]" autocomplete="organization" required></label>
+            {%- if s.markets != blank -%}
+            <label class="ea-ws__field">Market *
+              <select name="contact[Market]" required>
+                {%- assign markets = s.markets | split: ',' -%}
+                {%- for m in markets -%}<option>{{ m | strip | escape }}</option>{%- endfor -%}
+              </select>
+            </label>
+            {%- endif -%}
+            {%- if s.wants != blank -%}
+            <label class="ea-ws__field">{{ s.want_label | escape }} *
+              <select name="contact[{{ s.want_label | escape }}]" required data-ea-ws-select data-ea-ws-want>
+                {%- assign wants = s.wants | split: ',' -%}
+                {%- for w in wants -%}<option>{{ w | strip | escape }}</option>{%- endfor -%}
+              </select>
+            </label>
+            {%- endif -%}
+            {%- if s.sample_1_qty_label != blank -%}
+            <div class="ea-ws__field--wide ea-ws2__qty" data-ea-ws-qty hidden>
+              <label class="ea-ws__field">{{ s.sample_1_qty_label | escape }}<input type="number" name="contact[{{ s.sample_1_qty_label | escape }}]" min="0" max="50" step="1" value="0" inputmode="numeric" data-ea-ws-box="1" disabled></label>
+              <label class="ea-ws__field">{{ s.sample_2_qty_label | escape }}<input type="number" name="contact[{{ s.sample_2_qty_label | escape }}]" min="0" max="50" step="1" value="0" inputmode="numeric" data-ea-ws-box="2" disabled></label>
+            </div>
+            {%- endif -%}
+            <label class="ea-ws__field">I'm enquiring as *
+              <select name="contact[Enquiring as]" required data-ea-ws-select>
+                {%- assign roles = s.roles | split: ',' -%}
+                {%- for r in roles -%}<option>{{ r | strip | escape }}</option>{%- endfor -%}
+              </select>
+            </label>
+            <label class="ea-ws__field">Delivery ZIP / postcode<input type="text" name="contact[Delivery ZIP or postcode]" autocomplete="postal-code"></label>
+            <label class="ea-ws__field ea-ws__field--wide"><span>Products and approximate quantities<span data-ea-ws-req> *</span></span><textarea name="contact[body]" rows="4" required data-ea-ws-body placeholder="{{ s.products_placeholder | escape }}"></textarea></label>
+            <label class="ea-ws__field">Needed by<input type="date" name="contact[Needed by]"></label>
+            <label class="ea-ws__field">Phone<input type="tel" name="contact[phone]" autocomplete="tel"></label>
+          </div>
+          <button type="submit" class="ea-ws__btn">{{ s.quote_label | escape }}</button>
+          <p class="ea-ws__small">{{ s.form_note | escape }}</p>
+          <div class="ea-ws__small ea-ws__privacy">{{ s.privacy }}</div>
+        {%- endform -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Questions: the homepage FAQ style (snippets/ea-home-faq.liquid), first question open {%- endcomment -%}
+  <section class="ea-ws2__faq-part" aria-labelledby="ea-ws2-faq">
+    <div class="ea-home-faq">
+      {%- if s.faq_eyebrow != blank -%}<p class="ea-home-faq__eyebrow">{{ s.faq_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="ea-home-faq__title" id="ea-ws2-faq">{%- render 'ea-accent-text', text: s.faq_title -%}</h2>
+      {%- assign ea_first = true -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'faq' -%}{%- continue -%}{%- endif -%}
+        <details class="ea-home-faq__item" {{ block.shopify_attributes }}{% if ea_first %} open{% endif %}>
+          <summary>{{ block.settings.question | escape }}</summary>
+          {{ block.settings.answer }}
+        </details>
+        {%- assign ea_first = false -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('ea-ws-{{ section.id }}');
+    if (!root) return;
+    // flip cards: click, tap, Enter or Space (buttons); focus moves to the other side
+    root.querySelectorAll('.ea-ws__flip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.ea-ws__card');
+        const open = !card.classList.contains('is-flipped');
+        card.classList.toggle('is-flipped', open);
+        card.querySelector('.ea-ws__face--front').inert = open;
+        card.querySelector('.ea-ws__face--back').inert = !open;
+        card.querySelector(open ? '.ea-ws__flip--back' : '.ea-ws__face--front .ea-ws__flip').focus();
+      });
+    });
+    root.querySelectorAll('.ea-ws__face--back').forEach((b) => (b.inert = true));
+    // arrows of the product row
+    const row = root.querySelector('[data-ea-ws-row]');
+    root.querySelectorAll('[data-ea-ws-scroll]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const card = row.querySelector('.ea-ws__card');
+        row.scrollBy({ left: Number(a.dataset.eaWsScroll) * (card ? card.offsetWidth + 24 : 300), behavior: 'smooth' });
+      });
+    });
+    // "See the Flex / Zip pouch": scroll the product row to that card
+    root.querySelectorAll('[data-ea-ws-goto]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const card = row && row.querySelector(`[data-ea-ws-handle="${a.dataset.eaWsGoto}"]`);
+        if (!card) return;
+        e.preventDefault();
+        row.scrollTo({ left: card.offsetLeft - row.offsetLeft, behavior: 'smooth' });
+        card.classList.add('ea-ws2__card--flash');
+        setTimeout(() => card.classList.remove('ea-ws2__card--flash'), 1400);
+      });
+    });
+    // two contact forms on this page: Shopify marks both as sent, so show only the thank-you of the form whose id is in the address (#ea-ws2-notify)
+    (() => {
+      const notifySent = location.hash === '#ea-ws2-notify';
+      root.querySelectorAll('[data-ea-ws-ok]').forEach((p) => {
+        const mine = p.dataset.eaWsOk === 'ea-ws2-notify';
+        p.hidden = mine ? !notifySent : notifySent;
+        if (!p.hidden && mine) p.focus();
+      });
+    })();
+    // links that open the form with an answer already chosen in "I'm enquiring as"
+    const sels = [...root.querySelectorAll('[data-ea-ws-select]')];
+    const want = root.querySelector('[data-ea-ws-want]');
+    const body = root.querySelector('[data-ea-ws-body]');
+    const star = root.querySelector('[data-ea-ws-req]');
+    const syncWant = () => {
+      // a sample box needs no product list: the field becomes optional (Anu 30 Nov: make ordering a sample box clear)
+      const sample = !!want && /sample/i.test(want.value);
+      if (body) { body.required = !sample; body.placeholder = sample ? {{ s.sample_placeholder | json }} : {{ s.products_placeholder | json }}; }
+      if (star) star.hidden = sample;
+      // sample box quantities: shown (and sent) only when sample boxes are chosen
+      const qty = root.querySelector('[data-ea-ws-qty]');
+      if (qty) { qty.hidden = !sample; qty.querySelectorAll('input').forEach((i) => (i.disabled = !sample)); }
+    };
+    // at least one sample box when sample boxes are chosen
+    const boxes = [...root.querySelectorAll('[data-ea-ws-box]')];
+    const checkBoxes = () => {
+      if (!boxes.length) return;
+      const none = !boxes[0].disabled && boxes.every((i) => !(Number(i.value) > 0));
+      boxes[0].setCustomValidity(none ? {{ s.sample_none_msg | json }} : '');
+    };
+    boxes.forEach((i) => i.addEventListener('input', checkBoxes));
+    const form = root.querySelector('.ea-ws__form');
+    if (form) form.addEventListener('submit', (e) => { checkBoxes(); if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); } }, true);
+    if (want) { want.addEventListener('change', syncWant); syncWant(); }
+    document.querySelectorAll('[data-ea-ws-as]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const v = a.dataset.eaWsAs;
+        if (!v) return;
+        sels.forEach((sel) => {
+          const opt = [...sel.options].find((o) => o.text === v);
+          if (opt) sel.value = opt.value;
+        });
+        syncWant();
+        // "Choose box 1/2": that box gets at least 1
+        const b = a.dataset.eaWsPick && root.querySelector(`[data-ea-ws-box="${a.dataset.eaWsPick}"]`);
+        if (b && !(Number(b.value) > 0)) b.value = 1;
+        checkBoxes();
+      });
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  /* version 2 only: everything else comes from sections/ea-wholesale.liquid (.ea-ws classes),
+     sections/ea-about-process.liquid and snippets/ea-home-faq.liquid */
+
+  /* page menu: orange, Roboto capitals, bold, 19 px (orange on white passes only as large bold text) */
+  /* Anu 26 Nov: not bold, smaller. Small orange text uses #b83a00 (#fd5000 passes only as large bold text) */
+  .ea-ws2__menu { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 44px; padding: 18px 16px; border-bottom: 1px solid #e3eaec; }
+  .ea-ws2__menu a { font-family: var(--font-body--family); font-size: 15px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: #b83a00; text-decoration: none; }
+  /* Anu, 1 Dec 2026: an orange sample box bar stays visible while scrolling (not the shortcut bar) */
+  .ea-ws2 [id] { scroll-margin-top: calc(var(--header-height, 0px) + var(--ea-ws2-bar-h, 0px) + 24px); }
+  /* the site's top bar on this page: orange, white bold 19 px (white on #fd5000 only at bold 19 px or more), stuck at the top */
+  body:has(.ea-ws2) .shopify-section:has(> .announcement-bar) { position: sticky; top: 0; z-index: calc(var(--layer-sticky, 100) + 1); }
+  body:has(.ea-ws2) .header-section:has(> #header-component[sticky='always']) { top: calc(var(--ea-ws2-bar-h, 0px) - 1px); }
+  body:has(.ea-ws2) .announcement-bar,
+  body:has(.ea-ws2) .shopify-section:has(> .announcement-bar) .section-background,
+  body:has(.ea-ws2) .shopify-section:has(.announcement-bar) > .section-background { background-color: #fd5000 !important; border-bottom: 0 !important; box-shadow: none !important; }
+  body:has(.ea-ws2) .announcement-bar__text, body:has(.ea-ws2) .announcement-bar__text * { color: #fff !important; font-weight: 700 !important; font-size: 1.1875rem !important; }
+  body:has(.ea-ws2) .announcement-bar__link:hover .announcement-bar__text { text-decoration: underline; text-underline-offset: 4px; }
+  .ea-ws2__sample-bar { display: block; padding: 14px 16px; background: #fd5000; color: #fff; text-align: center; font-family: var(--font-body--family); font-size: 1.1875rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+  .ea-ws2__sample-bar:hover { background: #b83a00; color: #fff; }
+  .ea-ws2__sample-bar-short { display: none; }
+  @media screen and (max-width: 749px) { .ea-ws2__sample-bar-long { display: none; } .ea-ws2__sample-bar-short { display: inline; } }
+  /* Anu, 1 Dec 2026: one short "why it's different" line per product; rows start at the same height on every card */
+  .ea-ws2__why { margin: 16px 0 0 !important; padding: 10px 12px 11px 14px; border-left: 3px solid #fd5000; border-radius: 0 6px 6px 0; background: #f4f3f1; font-family: var(--font-body--family); font-size: 15px; line-height: 1.45; color: #001e26; min-height: calc(3 * 1.45em + 20px); }
+  .ea-ws2__why-label { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #115e67; }
+  .ea-ws2 .ea-ws2__spec-cols { min-height: calc(3 * 1.45em); align-content: start; }
+  .ea-ws2 .ea-ws2__spec--pack dd { min-height: calc(3 * 1.45em); }
+  .ea-ws2__range-intro { text-align: center; margin: -16px auto 8px !important; max-width: 680px; font-size: 17px; }
+  .ea-ws2__range-note { text-align: center; margin: -16px auto 32px !important; max-width: 680px; font-size: 14px; color: #3d5257; }
+  .ea-ws2__menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media screen and (max-width: 749px) { .ea-ws2__menu { gap: 8px 22px; padding: 14px 16px; } .ea-ws2__menu a { font-size: 14px; letter-spacing: 0.08em; } }
+
+  .ea-ws2 .ea-accent { color: #fd5000; }
+  /* section titles centred, as on the homepage and the About page (Anu, 26 Nov 2026) */
+  .ea-ws2 .ea-ws__h2 { text-align: center; }
+  .ea-ws2 .ea-ws__range-head { position: relative; justify-content: center; }
+  .ea-ws2 .ea-ws__range-head .ea-ws__arrows { position: absolute; right: 0; bottom: 0; }
+  /* white button with a thin dark line, next to the orange one (as the second button on the product pages) */
+  .ea-ws2 .ea-ws__btn.ea-ws2__btn--white { background: #fff; color: #07272d; box-shadow: inset 0 0 0 1px #07272d; font-weight: 400; }
+  .ea-ws2 .ea-ws__btn.ea-ws2__btn--white:hover { background: #dfe9eb; color: #b83a00; }
+  /* a centred title above two columns */
+  .ea-ws2__title-wrap { padding-bottom: 36px; }
+  .ea-ws2__title-wrap .ea-ws__h2 { margin: 0; }
+  .ea-ws2__under-range { margin: 32px 0 0 !important; text-align: center; }
+
+  /* two buyer cards (Anu, 28 Nov 2026): gifts + events -> Amazon Business, golf shops -> contact us */
+  .ea-ws2 .ea-ws__buyers.ea-ws2__buyers { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  @media screen and (max-width: 989px) { .ea-ws2 .ea-ws__buyers.ea-ws2__buyers { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; } }
+  .ea-ws2__buyers .ea-ws__buyer-img { aspect-ratio: 3 / 2; }
+  .ea-ws2__spec-line { display: block; }
+  /* Anu 30 Nov: variants max 3 rows, then a second column (same card height, easy to scan) */
+  .ea-ws2__spec-cols { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 12px; }
+  .ea-ws2__range .ea-ws__face--front { display: flex; flex-direction: column; }
+  .ea-ws2__range .ea-ws__card-line { line-height: 1.5; min-height: 3em; }
+  .ea-ws2__see-also-row { margin: 4px 0 0 !important; min-height: 1.5em; }
+  .ea-ws2__see-also-row:empty { display: block; }
+  .ea-ws2__see-also { font-size: 15px; }
+  .ea-ws2__card--flash { outline: 2px solid #b83a00; outline-offset: -2px; border-radius: 8px; }
+  .ea-ws2__range-cta { text-align: center; margin-top: 40px; }
+  .ea-ws2__range-cta p { margin: 0 auto 16px !important; max-width: 680px; font-size: 17px; }
+  .ea-ws2__qty { display: grid; grid-template-columns: 1fr 1fr; gap: inherit; grid-column: 1 / -1; column-gap: 16px; }
+  .ea-ws2__qty[hidden] { display: none; }
+  .ea-ws2__card-note:empty { display: none; }
+  .ea-ws2__card-btn { align-self: flex-start; margin-top: auto; }
+  .ea-ws2__buyers .ea-ws__tags { margin-bottom: 24px; }
+  .ea-ws2__card-note { margin: 14px 0 0 !important; font-size: 15px; min-height: 1.6em; }
+  /* the theme hides empty paragraphs; on computers the empty one stays, so both buttons are level */
+  @media screen and (min-width: 990px) { .ea-ws2 .ea-ws__buyer-text .ea-ws2__card-note:empty { display: block; } }
+  .ea-ws2__card-note a { color: #b83a00; text-decoration: underline; text-underline-offset: 3px; }
+  /* Anu, 1 Dec 2026: side by side looked busy -> one card per row, drawing on one side, buyer type + text on the other (sides alternate) */
+  @media screen and (min-width: 750px) {
+    .ea-ws2 .ea-ws__buyers.ea-ws2__buyers { grid-template-columns: 1fr; max-width: 1040px; margin: 0 auto; gap: 40px; }
+    .ea-ws2__buyers .ea-ws__buyer { flex-direction: row; align-items: stretch; }
+    .ea-ws2__buyers .ea-ws__buyer:nth-child(even) { flex-direction: row-reverse; }
+    .ea-ws2__buyers .ea-ws__buyer-img { width: 50%; flex: 0 0 50%; height: auto; aspect-ratio: 3 / 2; }
+    .ea-ws2__buyers .ea-ws__buyer-text { justify-content: center; padding: 32px 40px; }
+    .ea-ws2__buyers .ea-ws2__card-btn { margin-top: 12px; }
+    .ea-ws2 .ea-ws__buyer-text .ea-ws2__card-note:empty { display: none; }
+  }
+
+  /* how to buy: white, three blocks */
+  .ea-ws2__routes { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; text-align: center; }
+  .ea-ws2__route { display: flex; flex-direction: column; align-items: center; }
+  .ea-ws2__route .ea-ws__btn { margin-top: auto; }
+  .ea-ws2__route p { margin-bottom: 20px !important; }
+  /* step markers take the band colour, so the line stops at each circle as on the About page */
+  .ea-ws2__how .ea-about-process__marker { background: #fff; }
+  .ea-ws2 .ea-ws__part.ea-ws2__how { background: #fff; }
+  @media screen and (max-width: 989px) { .ea-ws2__routes { grid-template-columns: 1fr; gap: 36px; } }
+  .ea-ws2__route .ea-ws__btn { margin-top: 8px; }
+  .ea-ws2__route-link { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b83a00; text-decoration: none; }
+  .ea-ws2__route-link:hover { text-decoration: underline; }
+
+  /* the four steps on the About page line (4 steps: the line runs from the middle of step 1 to the middle of step 4) */
+  .ea-ws2__process { max-width: none; padding: 56px 0 0; margin: 0; }
+  .ea-ws2__steps-title { font-family: var(--font-heading--family); font-weight: 500; font-size: 22px; line-height: 1.3; color: #07272d; margin: 0 0 28px; text-align: center; }
+  @media screen and (min-width: 990px) {
+    .ea-ws2__process { padding: 64px 0 0; }
+    .ea-ws2__steps-title { margin-bottom: 40px; }
+    .ea-ws2__process .ea-about-process__track::before { left: 12.5%; right: 12.5%; }
+    .ea-ws2__process .ea-about-process__caption { font-size: 15px; }
+  }
+
+  /* sample box: price and credit */
+  /* Anu, 1 Dec 2026: colours as "Inside the workshops." on the About page: light blue #d5ebee, a paler eagle #e4f1f3 */
+  /* round 18 (Anu, 1 Dec 2026): How on white; sample box on the About blue with the eagle at the bottom; form on the About grey */
+  .ea-ws2__sample { position: relative; overflow: hidden; background: #d5ebee; }
+  .ea-ws2 .ea-ws__part.ea-ws2__quote { background: #f5f4f2; }
+  .ea-ws2__box-value { font-family: var(--font-body--family); font-size: 16px; font-weight: 400; color: #3d5257; white-space: nowrap; margin-left: 6px; }
+  .ea-ws2__sample .ea-accent { color: #e04800; } /* #fd5000 is too pale on #d5ebee (3:1); About uses #e04800 here too */
+  .ea-ws2__sample-inner { position: relative; }
+  /* big pale eagle, cut off at the sides, its point on the bottom edge (as sections/ea-about-makers.liquid) */
+  .ea-ws2__eagle { position: absolute; width: 1600px; max-width: none; height: auto; left: calc(62% - 790px); bottom: 0; color: #e4f1f3; pointer-events: none; }
+  .ea-ws2__eagle.ea-ws2__eagle-sky { display: none; }
+  @media screen and (min-width: 990px) { .ea-ws2__eagle { width: 2400px; left: calc(62% - 1185px); } }
+  .ea-ws2__price { font-size: 24px !important; font-weight: 500; color: #07272d; margin: 8px 0 4px !important; }
+  /* Anu 30 Nov: credit line in dark orange, right after the first sentence; title higher in the light blue area */
+  .ea-ws2__credit { color: #b83a00; font-weight: 500; margin: 4px 0 24px !important; }
+  .ea-ws__part.ea-ws2__sample { padding-top: 40px; }
+  .ea-ws2__sample-body { border-top: 1px solid #a9cbd1; padding-top: 32px; }
+  .ea-ws2__sample-intro { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+  .ea-ws2__sample-intro .ea-ws2__credit { margin: 8px 0 0 !important; }
+  .ea-ws2__boxes { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 560px; margin: 0 auto 28px; }
+  @media screen and (min-width: 990px) { .ea-ws2__boxes { grid-template-columns: 1fr 1fr; max-width: 1150px; gap: 32px; } }
+  .ea-ws2__box { background: #fff; border: 1px solid #e3eaec; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .ea-ws2__box-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .ea-ws2__box-body { padding: 20px 24px 22px; display: flex; flex-direction: column; flex: 1; }
+  .ea-ws2__box-body .ea-ws__textlink { margin-top: auto; align-self: flex-start; }
+  .ea-ws2__sample-foot { text-align: center; }
+  .ea-ws2__notify { max-width: 760px; margin: 24px auto 0; padding: 24px; background: #fff; border-radius: 6px; text-align: left; }
+  .ea-ws2__notify-text { margin: 0 0 16px !important; font-size: 17px; color: #07272d; text-align: center; }
+  .ea-ws2__notify-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+  .ea-ws2__notify-row .ea-ws__btn { margin: 0; white-space: nowrap; height: 48px; padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .ea-ws2__notify-row input { height: 48px; box-sizing: border-box; }
+  .ea-ws2__notify-note { margin: 12px 0 0 !important; font-size: 13px; color: #3d5257; text-align: center; }
+  .ea-ws2__notify-ok { margin: 0 0 16px !important; text-align: center; }
+  @media screen and (max-width: 749px) { .ea-ws2__notify { padding: 20px 16px; } .ea-ws2__notify-row { grid-template-columns: 1fr; } }
+  .ea-ws2__box h3 { font-family: var(--font-heading--family); font-size: 22px; font-weight: 500; color: #07272d; margin: 0 0 10px; }
+  .ea-ws2__box ul { margin: 0 0 14px; padding-left: 18px; }
+  .ea-ws2__box li { margin: 0 0 3px; font-size: 15px; line-height: 1.5; }
+  .ea-ws__buyer-text p .ea-accent { color: #b83a00; font-weight: 500; }
+  .ea-ws2__box-total { margin: 10px 0 0 !important; font-size: 15px; color: #3d5257; }
+
+  .ea-ws2__sample .ea-ws__split-img { box-shadow: 0 10px 30px rgb(0 30 38 / 0.12); }
+
+  /* form on white: a thin frame around the form */
+  .ea-ws2__form-box { border: 1px solid #c9d8db; }
+
+  /* questions: homepage FAQ, with a line above it */
+  .ea-ws2__faq-part { border-top: 1px solid #e3eaec; }
+
+  /* trust strip of this page = homepage features section (4 items, 2 x 2 on phones as on the homepage) */
+  @media screen and (max-width: 749px) {
+    /* hero photo on phones: show the shop counter (right side of the flipped photo) */
+    body:has(.ea-ws2) [id$='__hero_a'] .hero__media-grid img { object-position: 88% 50%; }
+  }
+
+  /* hero of this page (Anu 26 Nov): lower than the homepage hero; 28 Nov: clubhouse photo from Yvelin, no zoom */
+  body:has(.ea-ws2) [id$='__hero_a'] .hero__media-grid { overflow: hidden; }
+  @media screen and (min-width: 750px) {
+    body:has(.ea-ws2) [id$='__hero_a'] .hero { min-height: clamp(360px, 29vw, 70vh); }
+  }
+  /* range cards with wholesale facts (30 Nov): smaller photo on a pale panel, facts as label/value rows */
+  /* Anu, 1 Dec 2026: no white photo background; the products stand on the light blue (multiply turns white into the blue) */
+  .ea-ws2__card-media { background: #edf6f8; border-radius: 6px; isolation: isolate; }
+  .ea-ws2__range .ea-ws__card-img { aspect-ratio: 4 / 3; background: transparent; padding: 12px; box-sizing: border-box; mix-blend-mode: multiply; display: block; width: 100%; object-fit: contain; }
+  .ea-ws2__specs { margin: 14px 0 0; border-top: 1px solid #e3eaec; }
+  .ea-ws2__spec { display: grid; grid-template-columns: 40% 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e3eaec; }
+  .ea-ws2__spec dt { font-family: var(--font-body--family); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #115e67; padding-top: 2px; }
+  .ea-ws2__spec dd { margin: 0; font-family: var(--font-body--family); font-size: 14px; line-height: 1.45; color: var(--ea-ws-ink, #001e26); }
+  .ea-ws2__range .ea-ws__card-actions { padding-top: 16px; }
+  /* wholesale strip (section id ...__trust_ws): 4 points in one row from 1200 px (30 Nov) */
+  @media screen and (min-width: 1200px) { [id$="__trust_ws"] .features-section__inner { padding-inline: 64px; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "EA wholesale page v2",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "topbar", "label": "Top bar of this page (replaces the site's top bar text)" },
+    { "type": "text", "id": "topbar_phone", "label": "Top bar on phones (shorter)" },
+    { "type": "text", "id": "menu_range", "label": "Menu: product range", "default": "Product range" },
+    { "type": "text", "id": "spec_variants", "label": "Product facts: variants", "default": "Variants" },
+    { "type": "text", "id": "spec_colours", "label": "Product facts: colours", "default": "Colours" },
+    { "type": "text", "id": "spec_pack", "label": "Product facts: in the pack", "default": "In the pack" },
+    { "type": "text", "id": "spec_retail", "label": "Product facts: retail price", "default": "Retail price (US)" },
+    { "type": "text", "id": "spec_wholesale", "label": "Product facts: wholesale price", "default": "Wholesale price" },
+    { "type": "text", "id": "spec_min", "label": "Product facts: minimum order", "default": "Minimum order" },
+    { "type": "text", "id": "spec_carton", "label": "Product facts: units per carton", "default": "Units per carton" },
+    { "type": "text", "id": "spec_markets", "label": "Product facts: ships to", "default": "Ships to" },
+    { "type": "text", "id": "spec_made", "label": "Product facts: made in", "default": "Made in" },
+    { "type": "text", "id": "menu_how", "label": "Menu: how to buy", "default": "How to buy" },
+    { "type": "text", "id": "menu_contact", "label": "Menu: contact", "default": "Contact" },
+    { "type": "text", "id": "quote_label", "label": "Every quote button and link", "default": "Request a quote" },
+    { "type": "text", "id": "range_title", "label": "Product range: title", "info": "Words between two stars are orange." },
+    { "type": "text", "id": "amazon_label", "label": "Route 1: Amazon Business link text (empty = no link)" },
+    { "type": "url", "id": "amazon_url", "label": "Route 1: Amazon Business link" },
+    { "type": "text", "id": "details_label", "label": "Product card: details button", "default": "More details" },
+    { "type": "text", "id": "back_label", "label": "Product card back: return button", "default": "Back" },
+    { "type": "text", "id": "buyers_title", "label": "Buyer cards: title" },
+    { "type": "text", "id": "how_title", "label": "How to buy: title" },
+    { "type": "text", "id": "route1_title", "label": "Route 1: title" },
+    { "type": "text", "id": "route1_text", "label": "Route 1: text" },
+    { "type": "text", "id": "route2_title", "label": "Route 2: title" },
+    { "type": "text", "id": "route2_text", "label": "Route 2: text" },
+    { "type": "text", "id": "route2_button", "label": "Route 2: button" },
+    { "type": "text", "id": "steps_title", "label": "Steps: title (optional)" },
+    { "type": "text", "id": "sample_title", "label": "Sample box: title" },
+    { "type": "richtext", "id": "sample_text", "label": "Sample box: text" },
+    { "type": "text", "id": "sample_price", "label": "Sample box: price line" },
+    { "type": "richtext", "id": "sample_1", "label": "Sample box 1: title and list" },
+    { "type": "text", "id": "sample_1_link", "label": "Sample box 1: link text" },
+    { "type": "text", "id": "sample_1_choice", "label": "Sample box 1: link selects in the form" },
+    { "type": "richtext", "id": "sample_2", "label": "Sample box 2: title and list" },
+    { "type": "text", "id": "sample_2_link", "label": "Sample box 2: link text" },
+    { "type": "text", "id": "sample_2_choice", "label": "Sample box 2: link selects in the form" },
+    { "type": "text", "id": "range_intro", "label": "Range: line under the title" },
+    { "type": "text", "id": "range_note", "label": "Range: small line under it" },
+    { "type": "text", "id": "sample_1_title", "label": "Sample box 1: title" },
+    { "type": "text", "id": "sample_2_title", "label": "Sample box 2: title" },
+    { "type": "text", "id": "sample_value_label", "label": "Sample boxes: words before the retail value", "default": "retail value" },
+    { "type": "textarea", "id": "sample_1_value_items", "label": "Sample box 1: products for the retail value", "info": "handle=variant title; separated by ; The value is the sum of the website prices." },
+    { "type": "textarea", "id": "sample_2_value_items", "label": "Sample box 2: products for the retail value" },
+    { "type": "image_picker", "id": "proof_1_icon", "label": "Proofs strip 1: icon" },
+    { "type": "text", "id": "proof_1_title", "label": "Proofs strip 1: title" },
+    { "type": "text", "id": "proof_1_text", "label": "Proofs strip 1: line" },
+    { "type": "image_picker", "id": "proof_2_icon", "label": "Proofs strip 2: icon" },
+    { "type": "text", "id": "proof_2_title", "label": "Proofs strip 2: title" },
+    { "type": "text", "id": "proof_2_text", "label": "Proofs strip 2: line" },
+    { "type": "image_picker", "id": "proof_3_icon", "label": "Proofs strip 3: icon" },
+    { "type": "text", "id": "proof_3_title", "label": "Proofs strip 3: title" },
+    { "type": "text", "id": "proof_3_text", "label": "Proofs strip 3: line" },
+    { "type": "image_picker", "id": "sample_1_image", "label": "Sample box 1: photo" },
+    { "type": "image_picker", "id": "sample_2_image", "label": "Sample box 2: photo" },
+    { "type": "text", "id": "sample_bar", "label": "Orange sample box bar (computers)" },
+    { "type": "text", "id": "sample_bar_short", "label": "Orange sample box bar (phones)" },
+    { "type": "text", "id": "why_label", "label": "Product cards: label of the 'why' line", "default": "Why it's different" },
+    { "type": "text", "id": "range_cta_line", "label": "Range: line above the button" },
+    { "type": "text", "id": "range_cta", "label": "Range: button under the cards" },
+    { "type": "text", "id": "range_cta_choice", "label": "Range button selects in the form" },
+    { "type": "text", "id": "sample_1_qty_label", "label": "Form: sample box 1 quantity label" },
+    { "type": "text", "id": "sample_2_qty_label", "label": "Form: sample box 2 quantity label" },
+    { "type": "text", "id": "sample_none_msg", "label": "Form: message when no sample box is chosen" },
+    { "type": "text", "id": "want_label", "label": "Form: what they want (label)" },
+    { "type": "text", "id": "wants", "label": "Form: what they want (comma separated)" },
+    { "type": "text", "id": "sample_placeholder", "label": "Form: products field hint when a sample box is chosen" },
+    { "type": "text", "id": "sample_credit", "label": "Sample box: credit line" },
+    { "type": "image_picker", "id": "sample_image", "label": "Sample box: photo" },
+    { "type": "text", "id": "sample_button", "label": "Sample box: button" },
+    { "type": "text", "id": "notify_text", "label": "Sample bundles: notify-me line" },
+    { "type": "text", "id": "notify_button", "label": "Sample bundles: notify-me button (empty = no form)" },
+    { "type": "text", "id": "notify_note", "label": "Sample bundles: notify-me small print" },
+    { "type": "text", "id": "notify_ok", "label": "Sample bundles: notify-me thank-you text" },
+    { "type": "text", "id": "sample_choice", "label": "Sample box button selects in the form" },
+    { "type": "text", "id": "form_title", "label": "Form: title" },
+    { "type": "text", "id": "form_line", "label": "Form: first line" },
+    { "type": "image_picker", "id": "founders_image", "label": "Form: founders photo" },
+    { "type": "text", "id": "founders_caption", "label": "Form: photo caption" },
+    { "type": "text", "id": "markets", "label": "Form: markets (comma separated)" },
+    { "type": "text", "id": "roles", "label": "Form: I'm enquiring as (comma separated)" },
+    { "type": "text", "id": "products_placeholder", "label": "Form: example in the products field" },
+    { "type": "text", "id": "form_note", "label": "Form: note under the button" },
+    { "type": "richtext", "id": "privacy", "label": "Form: privacy line" },
+    { "type": "text", "id": "success_text", "label": "Form: thank-you message" },
+    { "type": "text", "id": "faq_eyebrow", "label": "Questions: small label", "default": "FAQ" },
+    { "type": "text", "id": "faq_title", "label": "Questions: title", "info": "Words between two stars are orange." }
+  ],
+  "blocks": [
+    { "type": "buyer", "name": "Buyer card", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "text", "label": "Text" },
+      { "type": "text", "id": "tags", "label": "Gift ideas (comma separated)" },
+      { "type": "select", "id": "style", "label": "Link style", "default": "link", "options": [
+        { "value": "link", "label": "Text link" },
+        { "value": "amazon", "label": "Orange button to Amazon Business" },
+        { "value": "white", "label": "White button" },
+        { "value": "orange", "label": "Orange button (to the link)" },
+        { "value": "amazon_white", "label": "White button to Amazon Business" }
+      ] },
+      { "type": "text", "id": "link_label", "label": "Link text" },
+      { "type": "text", "id": "link", "label": "Link (#range or #quote)" },
+      { "type": "text", "id": "form_choice", "label": "Link selects in the form" },
+      { "type": "inline_richtext", "id": "note", "label": "Small line under the button" }
+    ] },
+    { "type": "product", "name": "Product card", "settings": [
+      { "type": "product", "id": "product", "label": "Product (photo)" },
+      { "type": "image_picker", "id": "image", "label": "Photo (optional, instead of the product photo)" },
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "line", "label": "One line" },
+      { "type": "richtext", "id": "details", "label": "Back of the card (not shown since 30 Nov)" },
+      { "type": "text", "id": "product_label", "label": "Price label for the product above (only with a second product)" },
+      { "type": "product", "id": "product_2", "label": "Second product for the retail price (optional)" },
+      { "type": "text", "id": "product_2_label", "label": "Price label for the second product" },
+      { "type": "text", "id": "variants", "label": "Variants (comma separated: one per line)" },
+      { "type": "text", "id": "colours", "label": "Colours" },
+      { "type": "product", "id": "see_also", "label": "Link to another card (e.g. Zip <-> Flex)" },
+      { "type": "text", "id": "why", "label": "Why it's different (one short line)" },
+      { "type": "text", "id": "see_also_label", "label": "Link text" },
+      { "type": "text", "id": "pack", "label": "In the pack" },
+      { "type": "text", "id": "wholesale", "label": "Wholesale price" },
+      { "type": "text", "id": "min_order", "label": "Minimum order" },
+      { "type": "text", "id": "carton", "label": "Units per carton" },
+      { "type": "text", "id": "markets", "label": "Ships to" },
+      { "type": "text", "id": "made_in", "label": "Made in" }
+    ] },
+    { "type": "step", "name": "Volume order step", "settings": [
+      { "type": "text", "id": "title", "label": "Step name" },
+      { "type": "text", "id": "text", "label": "Short text" }
+    ] },
+    { "type": "faq", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Answer" }
+    ] }
+  ],
+  "presets": [ { "name": "EA wholesale page v2" } ]
+}
+{% endschema %}
