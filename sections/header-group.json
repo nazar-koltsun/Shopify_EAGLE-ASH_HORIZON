@@ -19,8 +19,8 @@
           "settings": {
             "text": "Available on Amazon.com",
             "link": "shopify://collections/all",
-            "offer_text": "Sign up and get 20% off one Amazon order · Ends Dec 31",
-            "offer_until": "2026-12-31",
+            "offer_text": "Sign up and get 20% off one Amazon order",
+            "offer_until": "2099-12-31",
             "offer_text_phone": "20% off for new subscribers · Sign up",
             "offer_opens_signup": true
           },

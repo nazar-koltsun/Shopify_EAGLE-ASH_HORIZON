@@ -8,8 +8,9 @@
   Phones: first only a slim bar at the bottom (Google ranks pages lower when a window covers the page on phones);
   the form opens when the visitor taps the button. On product pages it sits above the "Shop on Amazon" bar.
 
-  The offer text and the success text switch to the plain version when the 20% promotion ends
-  (Seller Central: 31 Dec 2026 11:59 PM PST = 2027-01-01T07:59:00Z).
+  The offer text and the success text switch to the plain version after data-offer-end.
+  Anu, 4 Dec 2026: the sign-up offer is permanent ("we just need to update the coupon"), so the end date is 2099
+  and no text names a date. When the Amazon coupon changes, only the code in the Klaviyo welcome email changes.
 
   DRAFT 2 Dec 2026 (Anu: "a pop up + photo ... it should pop in the middle of the screen"): on computers (750 px and
   wider) the box sits in the middle of the screen over a dimmed page, photo on the left half, form on the right. Same
@@ -27,7 +28,7 @@
   role="dialog"
   aria-modal="false"
   aria-label="Email sign-up"
-  data-offer-end="2027-01-01T07:59:00Z"
+  data-offer-end="2099-12-31T00:00:00Z"
   data-hide-days="14"
   data-success-offer="Thank you! Your 20% code is on its way to your inbox. In Gmail, look in the Promotions tab too."
   data-success-plain="Thanks for subscribing!"
@@ -63,7 +64,7 @@
       <span data-no-offer hidden>New gifts and deals, first.</span>
     </h2>
     <p class="ea-pop__text">
-      <span data-offer>Sign up and we'll email you a 20% code for Eagle &amp; Ash on Amazon.com, valid until December 31. New gifts and deals, at most two emails a month.</span>
+      <span data-offer>Sign up and we'll email you a 20% code for Eagle &amp; Ash on Amazon.com. New gifts and deals, at most two emails a month.</span>
       <span data-no-offer hidden>Be the first to hear about new golf gifts and Amazon deals. At most two emails a month.</span>
     </p>
     <div class="ea-pop__form">
