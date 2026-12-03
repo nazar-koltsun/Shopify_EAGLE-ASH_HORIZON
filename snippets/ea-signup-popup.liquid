@@ -11,10 +11,16 @@
   The offer text and the success text switch to the plain version when the 20% promotion ends
   (Seller Central: 31 Dec 2026 11:59 PM PST = 2027-01-01T07:59:00Z).
 
+  DRAFT 2 Dec 2026 (Anu: "a pop up + photo ... it should pop in the middle of the screen"): on computers (750 px and
+  wider) the box sits in the middle of the screen over a dimmed page, photo on the left half, form on the right. Same
+  timing and closing rules as before; a click on the dimmed page closes it too. Phones unchanged (slim bar first);
+  after the tap the photo shows as a strip above the form.
+
   @param {string} klaviyo_company_id - As in the footer section settings.
   @param {string} klaviyo_list_id - As in the footer section settings.
   @param {string} privacy_notice - The consent line with the Privacy Policy link (footer setting).
 {%- enddoc -%}
+<div class="ea-pop-backdrop" data-ea-pop-backdrop hidden></div>
 <div
   class="ea-pop"
   id="ea-signup-pop"
@@ -32,6 +38,13 @@
       <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
     </svg>
   </button>
+
+  {%- assign ea_pop_img = images['hero-draft-gift-moment-2400.jpg'] -%}
+  {%- if ea_pop_img -%}
+    <div class="ea-pop__media">
+      {{ ea_pop_img | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 750px) 380px, 100vw', widths: '450, 760, 900' }}
+    </div>
+  {%- endif -%}
 
   <div class="ea-pop__teaser">
     <p class="ea-pop__teaser-text">
@@ -311,5 +324,44 @@
       min-height: 44px;
       padding: 0 14px;
     }
+  }
+  /* DRAFT 2 Dec 2026: photo half + centred box on computers */
+  .ea-pop__media { display: none; }
+  .ea-pop__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 45%; }
+  .ea-pop-backdrop { position: fixed; inset: 0; z-index: 29; background: rgb(0 30 38 / 0.55); opacity: 0; transition: opacity 0.3s ease; }
+  .ea-pop-backdrop.is-visible { opacity: 1; }
+  .ea-pop-backdrop[hidden] { display: none; }
+
+  @media screen and (min-width: 750px) {
+    .ea-pop {
+      inset-inline-end: auto;
+      inset-block-end: auto;
+      inset-inline-start: 50%;
+      inset-block-start: 50%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(780px, calc(100vw - 48px));
+      max-height: calc(100vh - 48px);
+      padding: 0;
+      overflow: hidden;
+      transform: translate(-50%, calc(-50% + 16px));
+      box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+    }
+    .ea-pop.is-visible { transform: translate(-50%, -50%); }
+    .ea-pop__media { display: block; min-height: 440px; }
+    .ea-pop__body { display: flex; flex-direction: column; justify-content: center; padding: 48px 36px 36px; }
+    .ea-pop__title { font-size: 28px; margin-block-end: 20px; }
+    .ea-pop__text { font-size: 16px; margin-block-end: 24px; }
+    .ea-pop__form .email-signup-klaviyo__form-wrap { flex-direction: column; }
+    .ea-pop__form .email-signup-klaviyo__button { width: 100%; }
+    .ea-pop__form .email-signup__fields { flex: none; width: 100%; }
+  }
+  @media screen and (min-width: 750px) and (prefers-reduced-motion: reduce) {
+    .ea-pop, .ea-pop.is-visible { transform: translate(-50%, -50%); }
+  }
+  @media screen and (max-width: 749px) {
+    .ea-pop-backdrop { display: none; }
+    .ea-pop:not(.is-collapsed) .ea-pop__media { display: block; height: 150px; margin: -18px -16px 16px; }
+    .ea-pop:not(.is-collapsed) .ea-pop__close { color: #fff; background: rgb(0 30 38 / 0.6); border-radius: 50%; inset-block-start: 8px; inset-inline-end: 8px; }
   }
 {% endstylesheet %}

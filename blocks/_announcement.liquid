@@ -11,6 +11,11 @@
     if ea_today <= ea_until
       assign ea_text = block_settings.offer_text
       assign ea_phone_text = block_settings.offer_text_phone
+      # Anu, 1 Dec 2026: while a sign-up offer runs, a click opens the sign-up pop-up (assets/ea-signup-popup.js).
+      # Pages without the pop-up (press, wholesale, contact, legal) follow the normal link instead.
+      if block_settings.offer_opens_signup
+        assign ea_open_signup = true
+      endif
     endif
   endif
 -%}
@@ -37,6 +42,7 @@
       <a
         class="announcement-bar__link"
         href="{{ block_settings.link }}"
+        {%- if ea_open_signup %} data-ea-open-signup aria-haspopup="dialog"{% endif %}
       >
         <span class="visually-hidden">
           {{ ea_text | strip_html }}
@@ -77,6 +83,13 @@
       "id": "offer_until",
       "label": "Offer end date (YYYY-MM-DD)",
       "info": "From the next day the normal text below shows again."
+    },
+    {
+      "type": "checkbox",
+      "id": "offer_opens_signup",
+      "label": "Offer click opens the email sign-up pop-up",
+      "info": "Only while the offer text shows. Pages without the pop-up use the link below.",
+      "default": false
     },
     {
       "type": "inline_richtext",

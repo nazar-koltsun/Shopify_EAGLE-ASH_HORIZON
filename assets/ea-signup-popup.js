@@ -8,8 +8,10 @@
  * another sign-up form of ours is on screen.
  * Closed with the cross or Esc: hidden for 14 days (data-hide-days). Signed up (any of our forms, see
  * email-signup-klaviyo.js) or arrived from one of our emails: never again on this browser.
- * The browser keeps only these dates (localStorage / sessionStorage), no personal data. Without storage it never shows,
- * because then it could not keep the "hidden for 14 days" promise.
+ * The browser keeps only these dates (localStorage / sessionStorage), no personal data. Without storage it never shows
+ * by itself, because then it could not keep the "hidden for 14 days" promise.
+ * Anu, 1 Dec 2026: a click on the banner offer (link with data-ea-open-signup, blocks/_announcement.liquid) opens the
+ * form at once, on phones too, whatever the rules above say: the visitor asked for it.
  */
 (() => {
   const pop = document.getElementById('ea-signup-pop');
@@ -34,7 +36,8 @@
   };
   const local = store('localStorage');
   const session = store('sessionStorage');
-  if (!local || !session) return;
+  // read/write below catch the missing-storage case, so a banner click still works without storage
+  let auto = Boolean(local && session);
 
   const read = (s, key) => {
     try {
@@ -55,10 +58,10 @@
   const params = new URLSearchParams(window.location.search);
   if (params.get('utm_medium') === 'email' || params.has('_kx')) write(local, KEY_DONE, String(Date.now()));
 
-  if (read(local, KEY_DONE)) return;
+  if (read(local, KEY_DONE)) auto = false;
   const closedAt = Number(read(local, KEY_CLOSED) || 0);
-  if (closedAt && Date.now() - closedAt < Number(pop.dataset.hideDays || 14) * DAY) return;
-  if (read(session, KEY_SHOWN)) return;
+  if (closedAt && Date.now() - closedAt < Number(pop.dataset.hideDays || 14) * DAY) auto = false;
+  if (read(session, KEY_SHOWN)) auto = false;
 
   if (!read(session, KEY_START)) write(session, KEY_START, String(Date.now()));
   const visitStart = Number(read(session, KEY_START)) || Date.now();
@@ -74,6 +77,25 @@
 
   const phone = window.matchMedia('(max-width: 749px)');
   const openButton = pop.querySelector('[data-ea-pop-open]');
+  // DRAFT 2 Dec 2026: on computers the box is a centred window over a dimmed page (a real modal dialog)
+  const backdrop = document.querySelector('[data-ea-pop-backdrop]');
+  let centred = false;
+  const focusables = () =>
+    [...pop.querySelectorAll('a[href], button, input, select, textarea')].filter((el) => !el.disabled && el.offsetParent !== null);
+  function onTrap(event) {
+    if (!centred || event.key !== 'Tab') return;
+    const list = focusables();
+    if (!list.length) return;
+    const first = list[0];
+    const last = list[list.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !pop.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   const cookieBannerOpen = () =>
     [...document.querySelectorAll('[id^="shopify-pc__"][class*="__dialog"], #shopify-pc__banner, #shopify-pc__prefs')].some(
@@ -111,23 +133,43 @@
     show();
   };
 
-  function show() {
+  function show(opened = false) {
     window.clearInterval(timer);
     window.removeEventListener('scroll', onScroll);
     write(session, KEY_SHOWN, '1');
-    pop.classList.toggle('is-collapsed', phone.matches);
-    if (openButton) openButton.setAttribute('aria-expanded', String(!phone.matches));
+    const collapsed = phone.matches && !opened;
+    pop.classList.toggle('is-collapsed', collapsed);
+    if (openButton) openButton.setAttribute('aria-expanded', String(!collapsed));
+    document.addEventListener('keydown', onKey);
     updateOffset();
     barWatcher.observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true });
     window.addEventListener('resize', updateOffset);
+    centred = !phone.matches;
+    pop.setAttribute('aria-modal', String(centred));
+    if (centred && backdrop) backdrop.hidden = false;
     pop.hidden = false;
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => pop.classList.add('is-visible')));
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(() => {
+        pop.classList.add('is-visible');
+        if (centred) {
+          backdrop?.classList.add('is-visible');
+          pop.querySelector('input[type="email"]')?.focus({ preventScroll: true });
+          document.addEventListener('keydown', onTrap);
+        }
+      })
+    );
   }
 
   function hide() {
     const hadFocus = pop.contains(document.activeElement);
     pop.classList.remove('is-visible');
     pop.hidden = true;
+    if (backdrop) {
+      backdrop.classList.remove('is-visible');
+      backdrop.hidden = true;
+    }
+    centred = false;
+    document.removeEventListener('keydown', onTrap);
     barWatcher.disconnect();
     window.removeEventListener('resize', updateOffset);
     document.removeEventListener('keydown', onKey);
@@ -161,6 +203,7 @@
   }
 
   pop.querySelector('[data-ea-pop-close]')?.addEventListener('click', close);
+  backdrop?.addEventListener('click', close);
 
   openButton?.addEventListener('click', () => {
     pop.classList.remove('is-collapsed');
@@ -176,7 +219,21 @@
     window.setTimeout(later, 10000);
   });
 
-  document.addEventListener('keydown', onKey);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  timer = window.setInterval(check, 1000);
+  // Banner offer click: open the form now and put the cursor in the email field.
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('[data-ea-open-signup]') : null;
+    if (!link) return;
+    event.preventDefault();
+    if (pop.hidden) show(true);
+    else {
+      pop.classList.remove('is-collapsed');
+      if (openButton) openButton.setAttribute('aria-expanded', 'true');
+    }
+    window.setTimeout(() => pop.querySelector('input[type="email"]')?.focus({ preventScroll: true }), 50);
+  });
+
+  if (auto) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    timer = window.setInterval(check, 1000);
+  }
 })();
