@@ -107,13 +107,13 @@
           "type": "launch",
           "settings": {
             "image": "shopify://shop_images/soon-golf-cart-phone-holder-v3.jpg",
-            "label": "Launching December 7",
+            "label": "Just launched",
             "name": "Magnetic Golf Cart Phone Holder",
             "url": "shopify://products/magnetic-golf-cart-phone-holder",
-            "price": "$24.99 launch price",
+            "price": "$24.99",
             "hook": "Keep your game on screen, not in your pocket.",
-            "facts": "Cast from solid zinc alloy: it has the weight of a real piece of equipment, not a plastic clip.\nStrong magnets hold it to a steel cart post, and it snaps straight onto MagSafe iPhones. Two magnet rings are included for other phones and cases.\nPortrait or landscape, so the scorecard, GPS or rangefinder app stays in view. A silicone safety strap holds the phone on rough cart paths.\nFour designs: The Clubs, The Eagle, The Argyle and The Topo. In a gift box.",
-            "when": "On Amazon.com from December 7, 2026.",
+            "facts": "Cast from solid zinc alloy: it has the weight of a real piece of equipment, not a plastic clip.\nStrong magnets hold it to a steel cart post, and it snaps straight onto MagSafe iPhones. Two metal rings are included for other phones and cases.\nPortrait or landscape, so the scorecard, GPS or rangefinder app stays in view. A silicone safety strap holds the phone on rough cart paths.\nFour designs: The Clubs, The Eagle, The Argyle and The Topo. In a gift box.",
+            "when": "Now on Amazon.com, in time for Christmas.",
             "link_label": "See the phone holder",
             "sample_link_label": "Ask for a sample"
           }
@@ -136,8 +136,8 @@
         "gifts_heading": "Unusual gifts for *every part of the game.*",
         "also_product": "bamboo-golf-tees",
         "also_text": "in three lengths (1 1/2, 2 3/4 and 3 1/4 inch).",
-        "soon_heading": "Launching *next.*",
-        "soon_text": "The pink tee pouches and Mulligan Pills are now on Amazon.com. Next: the Magnetic Golf Cart Phone Holder.",
+        "soon_heading": "Just *launched.*",
+        "soon_text": "The pink tee pouches, Mulligan Pills and the Magnetic Golf Cart Phone Holder are now on Amazon.com.",
         "kit_heading": "Press *kit.*",
         "kit_text": "High-resolution photos of our gifts and of our makers' workshops, plus our logos. Leave your email to get the link. Samples need your work email.",
         "sample_label": "I'd also like a product sample for a review or gift guide",

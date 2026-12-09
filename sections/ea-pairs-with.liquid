@@ -122,12 +122,15 @@
         endfor
       -%}
       {%- assign ea_hl = false -%}
-      {%- if section.settings.highlight_product != blank and product.handle == section.settings.highlight_product -%}{%- assign ea_hl = true -%}{%- endif -%}
+      {%- assign ea_hl_label = section.settings.highlight_label -%}
+{%- if section.settings.highlight_product != blank and product.handle == section.settings.highlight_product -%}{%- assign ea_hl = true -%}{%- endif -%}
+{%- comment -%} a second framed product with its own label (Anu, 10 Dec 2026: phone holder "Just launched") {%- endcomment -%}
+{%- if section.settings.highlight_product_2 != blank and product.handle == section.settings.highlight_product_2 -%}{%- assign ea_hl = true -%}{%- assign ea_hl_label = section.settings.highlight_label_2 -%}{%- endif -%}
       <div
         class="resource-list__item{% if ea_hl %} ea-highlight-card{% endif %}"
         {% if ea_start != blank %}data-ea-start-variant="{{ ea_start | escape }}"{% endif %}
       >
-        {%- if ea_hl and section.settings.highlight_label != blank -%}<span class="ea-highlight-card__badge">{{ section.settings.highlight_label | escape }}</span>{%- endif -%}
+        {%- if ea_hl and ea_hl_label != blank -%}<span class="ea-highlight-card__badge">{{ ea_hl_label | escape }}</span>{%- endif -%}
         {% # theme-check-disable UniqueStaticBlockId %}
           {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product %}
         {% # theme-check-enable UniqueStaticBlockId %}
@@ -148,9 +151,12 @@
     {% capture ea_all_items %}
       {% for product in section.settings.all_products %}
         {%- assign ea_hl = false -%}
-        {%- if section.settings.highlight_product != blank and product.handle == section.settings.highlight_product -%}{%- assign ea_hl = true -%}{%- endif -%}
+        {%- assign ea_hl_label = section.settings.highlight_label -%}
+{%- if section.settings.highlight_product != blank and product.handle == section.settings.highlight_product -%}{%- assign ea_hl = true -%}{%- endif -%}
+{%- comment -%} a second framed product with its own label (Anu, 10 Dec 2026: phone holder "Just launched") {%- endcomment -%}
+{%- if section.settings.highlight_product_2 != blank and product.handle == section.settings.highlight_product_2 -%}{%- assign ea_hl = true -%}{%- assign ea_hl_label = section.settings.highlight_label_2 -%}{%- endif -%}
         <div class="resource-list__item{% if ea_hl %} ea-highlight-card{% endif %}">
-          {%- if ea_hl and section.settings.highlight_label != blank -%}<span class="ea-highlight-card__badge">{{ section.settings.highlight_label | escape }}</span>{%- endif -%}
+          {%- if ea_hl and ea_hl_label != blank -%}<span class="ea-highlight-card__badge">{{ ea_hl_label | escape }}</span>{%- endif -%}
           {% # theme-check-disable UniqueStaticBlockId %}
             {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product %}
           {% # theme-check-enable UniqueStaticBlockId %}
@@ -953,6 +959,17 @@
       "type": "text",
       "id": "highlight_label",
       "label": "Label on the highlighted product"
+    },
+    {
+      "type": "text",
+      "id": "highlight_product_2",
+      "label": "Second highlighted product (orange frame)",
+      "info": "Product handle, e.g. magnetic-golf-cart-phone-holder"
+    },
+    {
+      "type": "text",
+      "id": "highlight_label_2",
+      "label": "Label on the second highlighted product"
     },
     {
       "type": "text",
