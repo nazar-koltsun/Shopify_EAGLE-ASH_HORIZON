@@ -51,46 +51,6 @@
             "photo_product": "golf-tournament-gift-bath-bombs-mint"
           }
         },
-        "mention_moyer": {
-          "type": "mention",
-          "settings": {
-            "label": "Gift guide",
-            "outlet": "Wisconsin.Golf and caitlinmoyer.com",
-            "title": "2026 Holiday Golf Gift Guide: From Everyday Essentials to Wish-List Winners",
-            "meta": "Caitlin Moyer and Gary D'Amato · Wisconsin.Golf, Nov 27, 2026 · caitlinmoyer.com, Dec 2026",
-            "included": "Included: Golf Ball Bath Bombs.",
-            "link_1_label": "Read on caitlinmoyer.com",
-            "link_1_url": "https://www.caitlinmoyer.com/post/2026-holiday-golf-gift-guide-from-everyday-essentials-to-wish-list-winners",
-            "link_2_label": "Read on Wisconsin.Golf",
-            "link_2_url": "https://www.wisconsin.golf/19th_hole/2026-holiday-golf-gift-guide-from-everyday-essentials-to-wish-list-winners/article_9bfefd34-696e-4aae-8272-8088133f8cba.html"
-          }
-        },
-        "mention_modgolf": {
-          "type": "mention",
-          "settings": {
-            "label": "Podcast",
-            "outlet": "ModGolf Podcast",
-            "title": "ModGolf's 18 Top 2026 Holiday Golf Gift Picks",
-            "meta": "Colin Weston · Nov 27, 2026",
-            "included": "Hole 4: Eagle & Ash leather tee pouches and mini trophies.",
-            "link_1_label": "Read the gift list",
-            "link_1_url": "https://modgolf.fireside.fm/2026-holiday-golf-gift-list",
-            "link_2_label": "Watch the episode on YouTube",
-            "link_2_url": "https://youtu.be/ZW_yhvkVY7E"
-          }
-        },
-        "mention_crj": {
-          "type": "mention",
-          "settings": {
-            "label": "Gift guide",
-            "outlet": "Course Review & Journal",
-            "title": "2026 Holiday Golf Gift Guide",
-            "meta": "Nov 9, 2026",
-            "included": "Included: our leather golf tee pouch.",
-            "link_1_label": "Read the guide",
-            "link_1_url": "https://coursereviewandjournal.com/2026/11/09/2026-holiday-golf-gift-guide/"
-          }
-        },
         "gift_mulligan": {
           "type": "gift",
           "settings": {
@@ -117,11 +77,58 @@
             "link_label": "See the phone holder",
             "sample_link_label": "Ask for a sample"
           }
+        },
+        "mention_nbc": {
+          "type": "mention",
+          "settings": {
+            "outlet": "NBC Los Angeles",
+            "note": "Gift guide · Mulligan Pills",
+            "title": "Gifts for him 2026: Fun, practical and unexpected finds he'll love",
+            "link_url": "https://www.nbclosangeles.com/holidays/gifts-for-him-2026/3984744/"
+          }
+        },
+        "mention_wisconsin": {
+          "type": "mention",
+          "settings": {
+            "outlet": "Wisconsin.Golf",
+            "note": "Gift guide · bath bombs",
+            "title": "2026 Holiday Golf Gift Guide: From Everyday Essentials to Wish-List Winners",
+            "link_url": "https://www.wisconsin.golf/19th_hole/2026-holiday-golf-gift-guide-from-everyday-essentials-to-wish-list-winners/article_9bfefd34-696e-4aae-8272-8088133f8cba.html"
+          }
+        },
+        "mention_modgolf": {
+          "type": "mention",
+          "settings": {
+            "outlet": "ModGolf Podcast",
+            "note": "Gift list · tee pouches, trophies",
+            "title": "ModGolf's 18 Top 2026 Holiday Golf Gift Picks",
+            "link_url": "https://modgolf.fireside.fm/2026-holiday-golf-gift-list"
+          }
+        },
+        "mention_moyer": {
+          "type": "mention",
+          "settings": {
+            "outlet": "Caitlin Moyer",
+            "note": "Gift guide · bath bombs",
+            "title": "2026 Holiday Golf Gift Guide: From Everyday Essentials to Wish-List Winners",
+            "link_url": "https://www.caitlinmoyer.com/post/2026-holiday-golf-gift-guide-from-everyday-essentials-to-wish-list-winners"
+          }
+        },
+        "mention_crj": {
+          "type": "mention",
+          "settings": {
+            "outlet": "Course Review & Journal",
+            "note": "Gift guide · tee pouch",
+            "title": "2026 Holiday Golf Gift Guide",
+            "link_url": "https://coursereviewandjournal.com/2026/11/09/2026-holiday-golf-gift-guide/"
+          }
         }
       },
       "block_order": [
-        "mention_moyer",
+        "mention_nbc",
+        "mention_wisconsin",
         "mention_modgolf",
+        "mention_moyer",
         "mention_crj",
         "gift_mulligan",
         "gift_tee_pouch",
@@ -153,7 +160,8 @@
         "links_family_name": "Golf Ball Bath Bombs (4 Pack)",
         "links_heading": "Linking to our *gifts.*",
         "links_text": "Our product pages on eagleandash.com have all details and photos. Readers buy on Amazon.com. If you mention Eagle & Ash, a link from our name to eagleandash.com helps a small brand a lot. For the buy link, use Amazon or your own Amazon Associates link.",
-        "link_products": ["mulligan-pills-funny-golf-tees",
+        "link_products": [
+          "mulligan-pills-funny-golf-tees",
           "leather-golf-tee-pouch-zip",
           "leather-golf-tee-pouch-flex",
           "hole-in-one-golf-ball-display",
