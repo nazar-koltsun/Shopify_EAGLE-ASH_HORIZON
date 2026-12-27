@@ -1010,11 +1010,12 @@
   }
   /* DRAFT 3 Dec 2026: mentions (text cards, same frame as the gift photos) */
   /* petrol band across the full screen width, right under the press kit button: same colour as the trust strip on
-     About (ea-about-proofs). Orange on petrol is only 2.24:1, so the heading is all white (Anu, 27 Dec 2026) */
+     About (ea-about-proofs). Brand orange on petrol is only 2.24:1, so the accent word is the light
+     orange #ffa36e, as the numbers on the gift cards page (Anu, 27 Dec 2026) */
   .ea-press__featured { padding-block: 24px; background: #115e67; box-shadow: 0 0 0 100vmax #115e67; clip-path: inset(0 -100vmax 1px); }
   .ea-press__featured .ea-press__eyebrow { color: #e3eff1; }
   .ea-press__featured .ea-press__h2 { margin-block-end: 20px; color: #fff; }
-  .ea-press__featured .ea-accent { color: inherit; }
+  .ea-press__featured .ea-accent { color: #ffa36e; }
   /* the newest gift framed in orange, same column width as the others (Anu, 3 Dec 2026) */
   .ea-press__gift--highlight { padding: 12px; border: 2px solid #fd5000; border-radius: 10px; }
   /* on computers the frame sits outside the column, so the photo lines up with the other photos */
@@ -1026,10 +1027,10 @@
   .ea-press__logo-link { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: #fff; text-decoration: none; }
   .ea-press__logo-box { display: flex; align-items: center; }
   .ea-press__logo-box img { display: block; width: auto; max-width: 100%; object-fit: contain; }
-  /* the name looks like a link: white + underline (Anu, 27 Dec 2026) */
-  .ea-press__logo-name { font-family: var(--font-heading--family); font-size: 20px; font-weight: 500; line-height: 1.3; color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  .ea-press__logo-link:hover .ea-press__logo-name { text-decoration-thickness: 2px; }
-  .ea-press__logo-note { font-size: 14px; line-height: 1.4; color: #e3eff1; }
+  /* the small line is underlined, not the name: looks lighter (Anu, 27 Dec 2026) */
+  .ea-press__logo-name { font-family: var(--font-heading--family); font-size: 20px; font-weight: 500; line-height: 1.3; color: #fff; }
+  .ea-press__logo-link:hover .ea-press__logo-note { text-decoration-thickness: 2px; }
+  .ea-press__logo-note { font-size: 14px; line-height: 1.4; color: #e3eff1; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   @media screen and (min-width: 990px) { .ea-press__logos { grid-template-columns: repeat(5, auto); justify-content: space-between; } .ea-press__logo-name { white-space: nowrap; } }
 {% endstylesheet %}
 
