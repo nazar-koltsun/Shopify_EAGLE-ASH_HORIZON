@@ -18,6 +18,36 @@
     {%- endif -%}
   </header>
 
+  {%- comment -%} "Where we've been featured." - one small strip of outlet names, each links to the article (Anu, 27 Dec 2026).
+    Dark blue band right under the press kit button, as social proof (Anu, 27 Dec 2026).
+    Logos only after the outlet has said yes: then fill "Logo file name".
+    A mention without a logo file shows the outlet name as text. Links open in a new tab. {%- endcomment -%}
+  {%- assign ea_mentions = section.blocks | where: 'type', 'mention' -%}
+  {%- if ea_mentions.size > 0 -%}
+    <section class="ea-press__part ea-press__featured" aria-labelledby="ea-press-featured">
+      {%- if section.settings.featured_eyebrow != blank -%}<p class="ea-press__eyebrow">{{ section.settings.featured_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="ea-press__h2" id="ea-press-featured">{%- render 'ea-accent-text', text: section.settings.featured_heading -%}</h2>
+      <ul class="ea-press__logos" role="list">
+        {%- for block in ea_mentions -%}
+          {%- if block.settings.link_url == blank -%}{%- continue -%}{%- endif -%}
+          <li class="ea-press__logo-item" {{ block.shopify_attributes }}>
+            <a class="ea-press__logo-link" href="{{ block.settings.link_url }}" target="_blank" rel="noopener" title="{{ block.settings.title | escape }}">
+              <span class="ea-press__logo-box">
+                {%- if block.settings.logo_file != blank -%}
+                  <img src="{{ block.settings.logo_file | asset_url }}" alt="{{ block.settings.outlet | escape }}" height="{{ block.settings.logo_height }}" style="height: {{ block.settings.logo_height }}px" loading="lazy">
+                {%- else -%}
+                  <span class="ea-press__logo-name">{{ block.settings.outlet | escape }}</span>
+                {%- endif -%}
+              </span>
+              {%- if block.settings.note != blank -%}<span class="ea-press__logo-note">{{ block.settings.note | escape }}</span>{%- endif -%}
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
 
   {%- if section.blocks.size > 0 -%}
     <section class="ea-press__part" aria-labelledby="ea-press-gifts">
@@ -173,35 +203,6 @@
       </ul>
       {%- endif -%}
       </div>
-    </section>
-  {%- endif -%}
-
-  {%- comment -%} "Where we've been featured." - one small strip of outlet names, each links to the article (Anu, 27 Dec 2026).
-    Logos only after the outlet has said yes: then fill "Logo file name".
-    A mention without a logo file shows the outlet name as text. Links open in a new tab. {%- endcomment -%}
-  {%- assign ea_mentions = section.blocks | where: 'type', 'mention' -%}
-  {%- if ea_mentions.size > 0 -%}
-    <section class="ea-press__part ea-press__featured" aria-labelledby="ea-press-featured">
-      {%- if section.settings.featured_eyebrow != blank -%}<p class="ea-press__eyebrow">{{ section.settings.featured_eyebrow | escape }}</p>{%- endif -%}
-      <h2 class="ea-press__h2" id="ea-press-featured">{%- render 'ea-accent-text', text: section.settings.featured_heading -%}</h2>
-      <ul class="ea-press__logos" role="list">
-        {%- for block in ea_mentions -%}
-          {%- if block.settings.link_url == blank -%}{%- continue -%}{%- endif -%}
-          <li class="ea-press__logo-item" {{ block.shopify_attributes }}>
-            <a class="ea-press__logo-link" href="{{ block.settings.link_url }}" target="_blank" rel="noopener" title="{{ block.settings.title | escape }}">
-              <span class="ea-press__logo-box">
-                {%- if block.settings.logo_file != blank -%}
-                  <img src="{{ block.settings.logo_file | asset_url }}" alt="{{ block.settings.outlet | escape }}" height="{{ block.settings.logo_height }}" style="height: {{ block.settings.logo_height }}px" loading="lazy">
-                {%- else -%}
-                  <span class="ea-press__logo-name">{{ block.settings.outlet | escape }}</span>
-                {%- endif -%}
-              </span>
-              {%- if block.settings.note != blank -%}<span class="ea-press__logo-note">{{ block.settings.note | escape }}</span>{%- endif -%}
-              <span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
     </section>
   {%- endif -%}
 
@@ -1008,11 +1009,10 @@
     }
   }
   /* DRAFT 3 Dec 2026: mentions (text cards, same frame as the gift photos) */
-  /* grey band across the full screen width (About grey), white cards on it */
-  .ea-press__featured { padding-block: 32px; background: #f4f3f1; box-shadow: 0 0 0 100vmax #f4f3f1; clip-path: inset(0 -100vmax); }
-  @media screen and (min-width: 990px) { .ea-press__featured { padding-block: 40px; } }
-  /* #fd5000 on this grey is 2.99:1 (needs 3:1): darker orange as on the wholesale page's blue band */
-  .ea-press__featured .ea-accent { color: #e04800; }
+  /* dark blue band across the full screen width, right under the press kit button (Anu, 27 Dec 2026) */
+  .ea-press__featured { padding-block: 32px; background: #001e26; box-shadow: 0 0 0 100vmax #001e26; clip-path: inset(0 -100vmax); }
+  .ea-press__featured .ea-press__eyebrow { color: #d5ebee; }
+  .ea-press__featured .ea-press__h2 { color: #fff; }
   /* the newest gift framed in orange, same column width as the others (Anu, 3 Dec 2026) */
   .ea-press__gift--highlight { padding: 12px; border: 2px solid #fd5000; border-radius: 10px; }
   /* on computers the frame sits outside the column, so the photo lines up with the other photos */
@@ -1021,13 +1021,13 @@
   @media screen and (min-width: 750px) and (max-width: 989px) { .ea-press__gifts:not(.ea-press__gifts--soon) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* logo strip (Anu, 27 Dec 2026): two per row on phones, one row on computers */
   .ea-press__logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; margin: 0; padding: 0; list-style: none; }
-  .ea-press__logo-link { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #07272d; text-align: center; text-decoration: none; }
+  .ea-press__logo-link { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff; text-align: center; text-decoration: none; }
   .ea-press__logo-box { display: flex; align-items: center; justify-content: center; height: 56px; }
   .ea-press__logo-box img { display: block; width: auto; max-width: 100%; object-fit: contain; }
-  /* the name looks like a link: link colour + underline (Anu, 27 Dec 2026) */
-  .ea-press__logo-name { font-family: var(--font-heading--family); font-size: 20px; font-weight: 500; line-height: 1.3; color: #b83a00; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  .ea-press__logo-link:hover .ea-press__logo-name { text-decoration-thickness: 2px; }
-  .ea-press__logo-note { font-size: 14px; line-height: 1.4; color: #4a5759; }
+  /* the name looks like a link: white + underline (Anu, 27 Dec 2026) */
+  .ea-press__logo-name { font-family: var(--font-heading--family); font-size: 20px; font-weight: 500; line-height: 1.3; color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .ea-press__logo-link:hover .ea-press__logo-name { color: #fd5000; }
+  .ea-press__logo-note { font-size: 14px; line-height: 1.4; color: #d5ebee; }
   @media screen and (min-width: 990px) { .ea-press__logos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; } }
 {% endstylesheet %}
 
