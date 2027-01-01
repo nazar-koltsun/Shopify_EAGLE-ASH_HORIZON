@@ -1,8 +1,10 @@
 {%- comment -%}
   "Copy" button after every message in lists marked <ul class="ea-copy-list"> inside a blog post (Anu, 13 Nov 2026).
-  One tap copies the message text. Nothing is counted or sent anywhere yet: counting copies needs a decision on where
-  the counts are stored (see memory note blog-posts-check-and-cross-link). Without the script the lists simply have
-  no buttons. Rendered at the END of the blog post section, so the lists already exist.
+  One tap copies the message text. Without the script the lists simply have no buttons.
+  COUNTING (Anu, 1 Jan 2027: "of course we need to count them"): each copy is sent to our Google Analytics (GA4) as
+  the event select_content with content_type = copied_card_message and content_id = the message (first 100 characters).
+  Consent rule: only after an explicit "Accept" (analytics = 'yes') and never with the Global Privacy Control signal.
+  Do not use analyticsProcessingAllowed(): in US states it can be true before the visitor answers the banner. Rendered at the END of the blog post section, so the lists already exist.
 {%- endcomment -%}
 <style>
   .ea-copy-btn {
@@ -48,6 +50,15 @@
         document.body.removeChild(area);
       });
     }
+    function countCopy(text) {
+      try {
+        if (navigator.globalPrivacyControl === true || typeof window.gtag !== 'function') return;
+        var cp = window.Shopify && window.Shopify.customerPrivacy;
+        var consent = cp && typeof cp.currentVisitorConsent === 'function' ? cp.currentVisitorConsent() : null;
+        if (!consent || consent.analytics !== 'yes') return;
+        window.gtag('event', 'select_content', { content_type: 'copied_card_message', content_id: text.slice(0, 100) });
+      } catch (e) { /* counting must never stop the copy button */ }
+    }
     var icon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
     lists.forEach(function (list) {
       list.querySelectorAll(':scope > li').forEach(function (li) {
@@ -62,6 +73,7 @@
         var label = button.querySelector('span');
         button.addEventListener('click', function () {
           copyText(text).then(function () {
+            countCopy(text);
             button.classList.add('is-copied');
             label.textContent = 'Copied';
             if (status) status.textContent = 'Message copied.';
