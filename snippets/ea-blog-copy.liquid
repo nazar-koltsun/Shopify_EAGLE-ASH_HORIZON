@@ -51,6 +51,8 @@
     var icon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
     lists.forEach(function (list) {
       list.querySelectorAll(':scope > li').forEach(function (li) {
+        // Buttons that were pasted into the post text by mistake are removed first, so each message gets exactly one (1 Jan 2027).
+        li.querySelectorAll('.ea-copy-btn').forEach(function (pasted) { pasted.remove(); });
         var text = li.textContent.trim();
         var button = document.createElement('button');
         button.type = 'button';
