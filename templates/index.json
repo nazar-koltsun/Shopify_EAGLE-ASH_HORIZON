@@ -116,7 +116,7 @@
         "f2": {
           "type": "feature",
           "settings": {
-            "text": "4.5–5 stars · 150+ ratings",
+            "text": "4.6–4.9 stars · 250+ ratings",
             "icon": "shopify://shop_images/icon-star-rating.png"
           }
         },
@@ -460,7 +460,7 @@
         "title_position": "top",
         "review_look": "bubble",
         "subheading": "Can't decide? Turn a card over to see their gifts.",
-        "footnote": "We're a new, small brand. 150+ Amazon ratings so far, and we read every one!",
+        "footnote": "We're a new, small brand. 250+ Amazon ratings so far, and we read every one!",
         "flip_hint": "Flip to see their gifts",
         "three_columns": true,
         "more_intro": "Buying 10 or more for a club, a tournament or a company?",
